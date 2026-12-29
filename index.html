@@ -248,6 +248,73 @@
       animation: pulseLine 3s ease-in-out infinite;
     }
 
+
+    /* Multi-select Heat Tier Cards */
+    .heat-tier-card {
+      background: #0F0C15;
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .heat-tier-card.selected {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 12, 21, 0.96) 100%);
+      border-color: var(--tier-color, #00D2FF);
+      box-shadow: 0 0 18px var(--tier-glow, rgba(0, 210, 255, 0.22)), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .heat-tier-card:not(.selected) {
+      opacity: 0.58;
+    }
+
+    .heat-tier-card:active {
+      transform: scale(0.985);
+    }
+
+    /* Compact in-game heat pills */
+    .heat-pill-btn {
+      background: #0F0C15;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.2s ease;
+    }
+
+    .heat-pill-btn.active-pool {
+      opacity: 1;
+      border-color: var(--tier-color, #00D2FF);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .heat-pill-btn:not(.active-pool) {
+      opacity: 0.4;
+    }
+
+    .heat-pill-btn.is-current-heat {
+      box-shadow: 0 0 14px var(--tier-glow, rgba(0, 210, 255, 0.45));
+      transform: scale(1.04);
+      border-width: 2px;
+    }
+
+    /* Pre-question Heat & Turn Reveal Overlay */
+    @keyframes revealPop {
+      0% { opacity: 0; transform: scale(0.86); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes spinPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .reveal-pop {
+      animation: revealPop 0.26s cubic-bezier(0.34, 1.36, 0.64, 1) forwards;
+    }
+
+    .roulette-slot-active {
+      transform: scale(1.08);
+      border-color: var(--tier-color, #00D2FF) !important;
+      box-shadow: 0 0 22px var(--tier-glow, rgba(0, 210, 255, 0.5));
+      opacity: 1 !important;
+    }
+
     .ring-segment {
       transition: stroke 0.3s ease, opacity 0.3s ease;
     }
@@ -411,56 +478,30 @@
     <!-- ========================================== -->
     <section id="screen-heat" class="screen flex-1 flex-col items-center justify-center py-4">
       <div class="w-full board-surface rounded-3xl p-5 flex flex-col gap-4">
-        <div class="text-center mb-1">
-          <h2 class="text-2xl font-extrabold text-white">How do you want to play?</h2>
-          <p class="text-xs text-slate-400 mt-1">Jump right in or customize your vibe</p>
+        <div class="text-center">
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-sky-400 mb-1">Question pools</p>
+          <h2 class="text-2xl font-extrabold text-white">Choose your heat</h2>
+          <p class="text-xs text-slate-400 mt-1">Pick one, two, or all three—you can change this anytime.</p>
         </div>
 
-        <!-- Card 1: Random Mix -->
-        <div class="board-inner rounded-2xl p-4 border border-sky-400/35 shadow-[0_0_24px_rgba(0,210,255,0.08)] flex flex-col gap-3">
-          <div class="flex items-start gap-3">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500/25 via-purple-500/25 to-rose-500/25 border border-sky-400/40 flex items-center justify-center text-2xl shrink-0">
-              🎲
-            </div>
-            <div class="text-left">
-              <div class="text-sm font-extrabold uppercase tracking-wider text-white">Random Mix</div>
-              <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-sky-400 mb-1">Start game now</div>
-              <p class="text-xs text-slate-300 leading-snug">Shuffles questions across all 3 levels. Unpredictable, balanced, and spontaneous!</p>
-            </div>
-          </div>
-          <button onclick="startRandomGame()" class="btn-tactile w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-purple-600 to-rose-600 text-white font-extrabold uppercase tracking-[0.16em] text-xs">
-            Play Random Mix
+        <!-- 3 Selectable Heat Option Cards -->
+        <div id="setup-heat-bar-container" class="w-full flex flex-col gap-3">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+        <!-- Select All / Deselect All -->
+        <div class="flex items-center justify-center gap-3 pt-1">
+          <button onclick="selectAllHeats()" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/15 border border-white/15 text-white active:scale-95 transition">
+            Select all
+          </button>
+          <button onclick="deselectAllHeats()" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 active:scale-95 transition">
+            Deselect all
           </button>
         </div>
 
-        <!-- Divider -->
-        <div class="flex items-center gap-3 px-2">
-          <span class="flex-1 h-px bg-white/10"></span>
-          <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-slate-400">OR</span>
-          <span class="flex-1 h-px bg-white/10"></span>
-        </div>
-
-        <!-- Card 2: Choose Starting Heat (current bar unchanged) -->
-        <div class="board-inner rounded-2xl p-4 border border-white/10 flex flex-col gap-4">
-          <div class="flex items-start gap-3">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500/25 to-red-600/25 border border-orange-400/40 flex items-center justify-center text-xl shrink-0">
-              🎚️
-            </div>
-            <div class="text-left">
-              <div class="text-sm font-extrabold uppercase tracking-wider text-white">Choose Starting Heat</div>
-              <div class="text-xs text-slate-400 leading-snug">Set a specific tone to start—you can change this anytime.</div>
-            </div>
-          </div>
-
-          <!-- Continuous Horizontal Progress/Thermometer Bar -->
-          <div id="setup-heat-bar-container" class="w-full pt-1">
-            <!-- Rendered dynamically via JS -->
-          </div>
-
-          <button onclick="startGame()" class="btn-tactile w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 via-red-600 to-rose-700 text-white font-extrabold uppercase tracking-[0.14em] text-xs">
-            Choose Heat &amp; Play
-          </button>
-        </div>
+        <button onclick="startGame()" class="btn-tactile w-full py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-purple-600 to-rose-600 text-white font-extrabold uppercase tracking-[0.18em] text-sm mt-1">
+          START GAME
+        </button>
       </div>
     </section>
 
@@ -552,7 +593,7 @@
         </div>
       </div>
 
-      <!-- Mini Player Strip with 3-segment rings -->
+      <!-- Mini Player Strip with 4-segment rings -->
       <div class="w-full board-surface rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
         <div id="turn-order-strip" class="flex items-center gap-2 overflow-x-auto py-0.5 flex-1"></div>
         <button onclick="confirmResetModal(true)" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 hover:text-rose-400 shrink-0 pl-2 border-l border-white/10">Reset</button>
@@ -593,7 +634,7 @@
       <div class="w-full board-surface rounded-3xl p-5 flex-1 flex flex-col justify-between relative overflow-hidden">
         <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-400 via-orange-500 to-red-600"></div>
 
-        <!-- Player Token (Full 3/3 ring) + Badge -->
+        <!-- Player Token (Full 4/4 ring) + Badge -->
         <div class="flex flex-col items-center">
           <div id="challenge-player-ring-wrapper" class="relative w-24 h-24 flex items-center justify-center mb-1.5"></div>
           <div id="challenge-player-name" class="text-sm font-extrabold text-white mb-2"></div>
@@ -645,6 +686,50 @@
 
   </div>
 
+
+  <!-- ========================================== -->
+  <!-- OVERLAY: PRE-QUESTION HEAT & TURN REVEAL   -->
+  <!-- ========================================== -->
+  <div id="overlay-turn-reveal" class="fixed inset-0 z-40 hidden items-center justify-center p-5 bg-[#0B0B10]/92 backdrop-blur-md">
+    <div class="w-full max-w-sm board-surface rounded-3xl p-6 text-center relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-400 via-purple-500 to-orange-500"></div>
+
+      <!-- Phase 1: Random Heat Point Picker -->
+      <div id="reveal-phase-heat" class="flex flex-col items-center">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 mb-4">Picking heat level…</p>
+        <div id="reveal-heat-slots" class="w-full grid grid-cols-3 gap-2.5 mb-5"></div>
+        <div id="reveal-heat-winner" class="min-h-[32px] text-sm font-extrabold uppercase tracking-[0.16em] text-white"></div>
+      </div>
+
+      <!-- Phase 2: Who Asks & Who Answers -->
+      <div id="reveal-phase-turn" class="hidden flex-col items-center">
+        <div id="reveal-selected-heat-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-[0.16em] border mb-5"></div>
+        <div class="w-full flex items-center justify-center gap-3 mb-2">
+          <div class="flex flex-col items-center w-[98px]">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slate-400 mb-1.5">Asks</span>
+            <div id="reveal-asker-token" class="relative w-[72px] h-[72px] flex items-center justify-center opacity-90"></div>
+            <div id="reveal-asker-name" class="mt-1.5 text-xs font-bold text-slate-200 truncate max-w-[98px]"></div>
+          </div>
+          <div class="flex items-center justify-center px-1 pt-2 shrink-0 text-[#00D2FF]">
+            <svg class="w-8 h-8 drop-shadow-[0_0_10px_rgba(0,210,255,0.65)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col items-center w-[112px]">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#00D2FF] mb-1.5">Answers</span>
+            <div id="reveal-answerer-token" class="relative w-[96px] h-[96px] flex items-center justify-center"></div>
+            <div id="reveal-answerer-name" class="mt-1.5 text-sm font-extrabold text-white truncate max-w-[112px]"></div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="skipRevealAnimation()" class="mt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 hover:text-white">
+        Tap to skip
+      </button>
+    </div>
+  </div>
+
   <!-- ========================================== -->
   <!-- MODAL: HOW TO PLAY?                        -->
   <!-- ========================================== -->
@@ -660,7 +745,7 @@
 
       <ul class="space-y-3 text-sm text-slate-200 leading-relaxed list-disc pl-4">
         <li><strong class="text-white">Choose your Heat Level:</strong> Break the ice to start getting to know someone, Go deeper to create real intimacy, Heat on to move into spicy questions</li>
-        <li><strong class="text-white">Pick a player:</strong> choose your character and track each progress with a 3-segment ring</li>
+        <li><strong class="text-white">Pick a player:</strong> choose your character and track each progress with a 4-segment ring</li>
         <li>
           <strong class="text-white">Questions:</strong> this is the main part of game
           <ul class="list-disc pl-4 mt-1.5 space-y-1.5 text-slate-300 text-xs">
@@ -723,9 +808,9 @@
     // DATA: HEAT TIERS, RETRO-MODERN INDIE COMIC TAROT HUMAN FIGURE SVGS
     // =========================================================================
     const HEAT_TIERS = [
-      { id: 0, label: 'Break the ice', icon: '🧊', color: '#EA580C' },
-      { id: 1, label: 'Go deeper',     icon: '🔓', color: '#B91C1C' },
-      { id: 2, label: 'Heat on',       icon: '🔥', color: '#7F1D1D' }
+      { id: 0, label: 'Break the Ice', subtitle: 'Get to know each other', icon: '🧊', color: '#38BDF8', glow: 'rgba(56, 189, 248, 0.28)' },
+      { id: 1, label: 'Go Deeper',     subtitle: 'Time to open up',        icon: '🔓', color: '#A855F7', glow: 'rgba(168, 85, 247, 0.28)' },
+      { id: 2, label: 'Heat On',       subtitle: 'No boundaries',          icon: '🔥', color: '#EA580C', glow: 'rgba(234, 88, 12, 0.30)' }
     ];
 
     function getTarotAvatarSVG(id) {
@@ -874,29 +959,171 @@
     ];
 
     const QUESTIONS = {
-      0: [ // Break the ice
+      0: [
         "What is the most spontaneous thing you have done in the last year?",
-        "What is your go-to karaoke song when you've had a drink?",
-        "If you could instantly master any skill, what would it be and why?",
         "What is the weirdest compliment you have ever received?",
-        "What is a movie or TV show you secretly love but rarely admit to watching?",
-        "What was your first impression of the person sitting to your left?",
-        "Have you ever lied to get out of a date or social plan? What was the excuse?",
-        "What is the most embarrassing thing currently in your search history or camera roll?",
-        "Who in this room would survive the longest in a zombie apocalypse, and who would be first to go?",
+        "Which film or TV show first awakened your sexuality?",
+        "What was your first impression of me?",
+        "Have you ever lied to get out of a date? What was your excuse?",
+        "What is the most embarrassing thing you've ever Googled?",
         "What is a petty dealbreaker you have when meeting someone new?",
-        "What is your most unpopular opinion about food, music, or dating?",
-        "If your life right now was a clickbait headline, what would it say?",
-        "What is the strangest talent you have that almost nobody knows about?",
-        "What is a small moment from this week that genuinely made you smile?",
-        "If you had to swap lives with one person in this room for 24 hours, who would it be?"
-      ],
-      1: [ // Go deeper
+        "What is your most unpopular opinion about dating?",
+        "What is your best hidden talent?",
+        "What makes you like someone instantly?",
+        "What is your go-to green flag on a first date?",
+        "What is the weirdest first date you have ever been on?",
+        "What is a subtle flirting move that always works on you?",
+        "Do you prefer slow-burn romance or instant chemistry?",
+        "What is your favourite non-sexual thing someone can do to turn you on?",
+        "What is a relationship \"ick\" that you know is totally unfair?",
+        "Are you more of a morning-cuddle or late-night-talk person?",
+        "What is the most unusual place you have ever kissed someone?",
+        "What song instantly puts you in a flirty mood?",
+        "What is one thing you are surprisingly picky about when dating?",
+        "What was your most memorable kiss ever?",
+        "What is the biggest green flag in a crush?",
+        "What is the worst red flag in a crush?",
+        "What do you think is your own biggest green flag?",
+        "What is your dream job, if there were no limits?",
+        "Who would play you in a film about your life?",
+        "When was the drunkest you've ever been?",
+        "What would you want your biggest legacy to be?",
+        "What was the most unexpected date you've ever had?",
+        "Who was your earliest crush?",
+        "Who is your current celebrity crush?",
+        "If you could teleport us anywhere right now, where would we go?",
+        "If you could go back in time for a day, what period of your life would you choose?",
+        "If you could have dinner with someone who is no longer alive, who would it be and why?",
+        "What was the most unexpected apology you've ever received?",
+        "What is your most controversial opinion about kissing?",
+        "What is a tiny thing someone does on a date that instantly charms you?",
+        "Are you more of a planner or a \"let's see where the night goes\" dater?",
+        "What is the funniest misunderstanding you've ever had with a crush?",
+        "What is your signature move when you're trying to impress someone?",
+        "Do you believe in love at first sight, or lust at first sight?",
+        "What is a completely innocent thing that you find weirdly attractive?",
+        "What is the best pick-up line you've ever used or heard that worked?",
+        "Would you rather have a great first kiss or a great first conversation?",
+        "What is your ideal setting for a spontaneous late-night date?",
+        "What is a dating rule you used to swear by that you've completely broken?",
+        "What kind of energy from someone makes you want to lean in closer?",
+        "What was the most embarrassing text you've ever sent?",
+        "Are you better at giving hints or picking up on them?",
+        "What is a playful turn-on you didn't realise you had until recently?",
+        "What is the quickest way someone can make you blush?",
+        "What is one thing about intimacy that gets better with a little humour?",
+        "What is a romantic trope from films that you secretly wish happened in real life?",
+        "Do you prefer flirting through eye contact or playful teasing?",
+        "What is the funniest thing that has ever interrupted an intimate moment for you?",
+        "Are you more likely to make the first move or wait for a clear signal?",
+        "What outfit or style on someone immediately catches your attention?",
+        "What is a small gesture after a great date that wins you over?",
+        "Would you rather have a romantic weekend getaway or a wild night out?",
+        "What is the most daring thing you have ever done to get someone's attention?",
+        "Do you think texting chemistry usually translates well in person?",
+        "What is a sound or voice quality that you find unexpectedly attractive?",
+        "What is your favourite way to be kissed when someone wants to surprise you?",
+        "Which celebrity would you SECRETLY like to snog or have sex with?",
+        "What is a playful dare you would actually say yes to on a first date?",
+        "Do you prefer keeping things mysterious at first or laying all your cards on the table?",
+        "What is a scent that instantly makes someone more attractive to you?",
+        "Have you ever had a crush on someone purely because of their sense of humour?",
+        "What is your go-to move when you want to break the touch barrier?",
+        "Would you rather cook a late-night meal together or order a takeaway in bed?",
+        "What is a relationship habit you find oddly endearing?",
+        "What is the most spontaneous kiss you have ever had?",
+        "Do you prefer it when someone is a little bossy, or more gentle and patient?",
+        "What is a silly thing you always notice on someone's dating profile?",
+        "Have you ever gone on a date that lasted way longer than planned?",
+        "What is one thing you think makes physical chemistry unforgettable?",
+        "Are you more turned on by confidence or a little bit of shyness?",
+        "What is a flirtatious text that never fails to make you smile?",
+        "What is the cutest way someone has ever asked you out?",
+        "Do you believe good kissers are born or made with practice?",
+        "What is a non-negotiable vibe check for you in the first 10 minutes of a date?",
+        "What would be your biggest dealbreaker when dating someone?",
+        "What is a cheeky question you love asking someone you just met?",
+        "How long does it usually take you to know if there is a spark?",
+        "What is a subtle sign that you are really into someone?",
+        "What is the funniest dating advice a friend has ever given you?",
+        "What is one thing about intimacy that always puts you at ease?",
+        "Do you like playful banter during a film or total focus on the screen?",
+        "What is a guilty-pleasure date activity you secretly love?",
+        "Have you ever caught feelings for someone you swore was \"just a friend\"?",
+        "Have you ever had a crush on a close friend?",
+        "What is the best way someone can set the mood without saying a word?",
+        "Are you more of a morning-after coffee person or a lie-in-together person?",
+        "What kind of playful teasing makes you melt instead of rolling your eyes?",
+        "Would you rather have an unforgettable first date or an unforgettable morning after?",
+        "What is one thing you wish more people knew about flirting with you?",
+        "If tonight had a film title based on our vibe so far, what would it be?",
+        "What was the WORST second date you've ever had?",
+        "How do you recharge your own battery: by socialising with friends or having some time on your own?",
+        "What is your favourite activity to wind down after a hard day?",
+        "Are you currently saving to buy your own home?",
+        "How do you feel when you see people getting engaged on your social media?",
+        "Do you enjoy planning a date?",
+        "Do you have any tattoos?",
+        "Are you concerned about rising sea levels?",
+        "When you are cooking, do you closely follow recipes or do you operate more on intuition?",
+        "What do you think about people living on benefits?",
+        "On average, which best describes how often you get wicked drunk?",
+        "Does the US need stricter gun control?",
+        "Are you a workaholic?",
+        "Have you ever been fired from a job?",
+        "Do you think prescription drugs should be more accessible?",
+        "Do you put ice in your wine?",
+        "How do you feel about large-scale seasonal holidays (Christmas, Ramadan, Easter)?",
+        "Are tattoos a turn-on?",
+        "What do you think of RuPaul's Drag Race?",
+        "Were you willing to go out on dates during the Covid pandemic?",
+        "What are your top 5 foods?",
+        "Do you feel entertainers should be held accountable for jokes they made many years ago?",
+        "Are gender and sexuality labels important to you?",
+        "Do you clap when a plane lands?",
+        "Are you registered to vote?",
+        "Do you vape or use e-cigarettes?",
+        "Do you feel Trump should be impeached?",
+        "Would you date someone who vapes or uses e-cigarettes?",
+        "Do you like to argue?",
+        "Are you willing to pay extra for guacamole?",
+        "Do you practice self-care?",
+        "Have you ever practised an awards show acceptance speech?",
+        "Do you like going to weddings?",
+        "When can someone wear white trousers?",
+        "Do you buy a wedding gift when you go to a wedding?",
+        "Would you prefer a group first date or one-on-one?",
+        "Are you friends with mostly men or mostly women?",
+        "Is Die Hard a Christmas film?",
+        "Do you generally smile at little kids who cross your path?",
+        "Is it easier for you to talk to people online or in person?",
+        "Are you a hugger?",
+        "Do you prefer to share food?",
+        "If you see an attractive stranger (offline), do you introduce yourself?",
+        "How do you feel about getting high on a date?",
+        "What's the best part of dating?",
+        "Should there be stricter laws regulating harassment/bullying online?",
+        "Do you enjoy discussing politics?",
+        "Should illegal immigrants have access to government-subsidised healthcare?",
+        "Should immigrants be required to learn the official language of the country they are living in?",
+        "Regardless of your actual age, do you consider yourself to be an adult?",
+        "How would you describe your body?",
+        "Do you ever ignore people?",
+        "Have you ever seen ghosts, spirits, aliens, or witnessed some kind of paranormal activity?",
+        "Have you ever \"regifted\" a gift you didn't like?",
+        "Are you smarter than absolutely everyone you've ever dated?",
+        "Does it bother you when people are late?",
+        "Do you think the government has the right to regulate the ownership and use of weapons?",
+        "What is the fastest way someone can piss you off?",
+        "Have you ever randomly followed a stranger because you found them attractive?",
+        "What do you usually wear when you sleep?"
+],
+      1: [
         "What is something people often misunderstand about you?",
         "When do you feel most like your true, unfiltered self?",
         "What is a fear you have mostly overcome, and how did you do it?",
         "When was the last time you cried, and what triggered it?",
-        "What is a boundary you have learned to set in your relationships?",
+        "What is a boundary you have learnt to set in your relationships?",
         "What is a compliment you have been longing to hear lately?",
         "What is the hardest lesson a past relationship taught you?",
         "Do you think you are currently emotionally available? Why or why not?",
@@ -906,52 +1133,509 @@
         "What is your biggest insecurity when it comes to intimacy?",
         "When was the last time you felt truly desired, and what made you feel that way?",
         "What is a secret you have never told anyone in this room?",
-        "What makes you feel the most vulnerable with another person?"
-      ],
-      2: [ // Heat on
-        "What is your biggest green flag and biggest red flag in yourself?",
+        "What makes you feel the most vulnerable with another person?",
+        "Have you ever struggled with anxiety, and how do you handle it?",
+        "What part of your personality do you hide most often from new people?",
+        "When did you last change your mind about something you once swore was true?",
+        "What is a childhood memory that still shapes who you are today?",
+        "What kind of silence makes you the most uncomfortable?",
+        "What is something you wish your younger self had known sooner?",
+        "When do you feel most appreciated by the people closest to you?",
+        "What is a habit you keep even though you know it holds you back?",
+        "How do you usually react when someone disappoints you?",
+        "What is a truth about yourself that took you years to accept?",
+        "What does emotional safety look like to you in a relationship?",
+        "When was the last time you felt genuinely proud of who you are?",
+        "What is something you are afraid to ask for, even from people you trust?",
+        "Is there an apology you never received, but still wish you had?",
+        "What is a mistake you made that ultimately taught you the most?",
+        "When you are overwhelmed, do you pull closer to people or pull away?",
+        "What is a quality in others that instantly makes you feel at ease?",
+        "What is something you pretend not to care about, even though you do?",
+        "What is the bravest thing you have ever done emotionally?",
+        "What kind of affection means the most to you?",
+        "What is a belief about yourself that you are actively trying to unlearn?",
+        "When was the last time you felt truly understood without having to explain?",
+        "What is something you have never apologised for, even though you still think about it?",
+        "How do you know when you are starting to trust someone?",
+        "What is a dream you gave up on, and how do you feel about it now?",
+        "What triggers your jealousy, and what does it usually point to?",
+        "What is a conversation you know you need to have but keep putting off?",
+        "When do you feel the loneliest, even when you are surrounded by people?",
+        "What is something your parents or caregivers taught you about emotions?",
+        "How do you comfort yourself when nobody else knows you are hurting?",
+        "What is a compliment you have a hard time believing when someone says it?",
+        "What makes you feel respected in a close friendship or partnership?",
+        "What is a pattern in your friendships or relationships that you are trying to break?",
+        "When did you realise you had outgrown a version of yourself?",
+        "What is something you wish people would ask you about more often?",
+        "How do you handle conflict when someone you care about is upset with you?",
+        "What is a fear about the future that you rarely say out loud?",
+        "What does being truly seen by another person feel like to you?",
+        "What is a small gesture from someone that you still remember years later?",
+        "When was the last time you let someone down, and how did you handle it?",
+        "When was the last time someone really let you down?",
+        "What part of your life feels the most out of alignment right now?",
+        "What is something you need to hear right now to feel okay?",
+        "How do you tell the difference between intuition and fear?",
+        "What is a part of your past that you have finally made peace with?",
+        "When do you feel the most pressure to appear strong?",
+        "What is something you have learnt about your own needs this year?",
+        "What kind of person brings out the softest side of you?",
+        "What is a regret you carry that still feels heavy at times?",
+        "How do you react when someone offers you unconditional kindness?",
+        "What is a boundary someone else set with you that taught you something?",
+        "When was the last time you felt completely out of your depth?",
+        "What is something you love about yourself that took time to appreciate?",
+        "What do you do when you feel like you are not enough?",
+        "What is a memory you wish you could relive just to feel it again?",
+        "How has heartbreak changed the way you open up to people?",
+        "What is something you are still grieving, even if others have moved on?",
+        "When do you feel most connected to your body and your feelings?",
+        "What is a promise you made to yourself that you are proud of keeping?",
+        "What are the most difficult relationships you have in your family right now?",
+        "What is something you judge yourself for more harshly than you judge others?",
+        "How do you know when it is time to walk away from someone or something?",
+        "What is a question you are afraid to know the honest answer to?",
+        "When was the last time you surprised yourself with your own resilience?",
+        "What does forgiveness mean to you when someone never apologises?",
+        "How do you feel about your body, and how has that changed over time?",
+        "How do you protect your peace without shutting people out?",
+        "What is something you have never told your family about how you feel?",
+        "When do you feel most worthy of love?",
+        "What is a lesson you keep having to learn more than once?",
+        "How do you feel when someone sees you cry?",
+        "What is something you are currently letting go of?",
+        "What kind of honesty do you find hardest to hear?",
+        "When was the last time you felt a deep sense of belonging?",
+        "What is a side of yourself you only show to one or two people?",
+        "How do you want the people you love to remember how you made them feel?",
+        "What is a truth you have been avoiding because it requires change?",
+        "When do you feel most at peace with where you are in life?",
+        "What is something you wish you could forgive someone else for?",
+        "How do you react when someone challenges the way you see yourself?",
+        "What do you think your biggest emotional blind spot is?",
+        "When was the last time you chose yourself over pleasing someone else?",
+        "What is something you are still hoping someone will understand about you?",
+        "How has pain made you either gentler or harder?",
+        "If you could be completely honest without any consequences, what would you say and to whom?",
+        "Would you stay with someone you deeply love if your closest friends and family couldn't stand them?",
+        "Would you move across the world for someone's dream career if it meant restarting yours from scratch?",
+        "If a partner asked you to cut off a close friend they felt threatened by, what would you do?",
+        "When you're hurting, do you want someone to fix the problem or simply sit with you in it?",
+        "Would you lend a close friend a large sum of money knowing it might ruin the friendship if they can't repay it?",
+        "If a friend gossips about others to you, do you assume they gossip about you too? And do you still trust them?",
+        "Which hurts more: being left out of a group plan intentionally, or realising a friend simply forgot to invite you?",
+        "Do you believe people fundamentally change over time, or just become more of who they already are?",
+        "Which has the biggest influence on your behaviour: reason and observation, or tradition and faith?",
+        "Would you be open to dating someone who does drag?",
+        "Did your family support you coming out?",
+        "Does sarcasm belong in a love relationship?",
+        "Do you mind straight people being at LGBTQ+ bars?",
+        "How often do you tell your platonic friends that you love them?",
+        "What would you do if you had an unwanted child on the way?",
+        "Did you ever ghost someone (cut off contact without warning)?",
+        "Could you date someone who wouldn't vote for a woman?",
+        "Do you consider it cheating to hook up with the opposite sex?",
+        "Are you attracted to one gender more than another?",
+        "Do you consider yourself an activist?",
+        "Could you date someone who doesn't believe in vaccinating?",
+        "Does your family understand your gender and sexual identity?",
+        "Is LGBTQ+ homelessness an important issue to you?",
+        "How do you feel about talking politics with your family?",
+        "Is it racist to say you are generally sexually attracted to a particular ethnicity?",
+        "Would you date someone who doesn't exercise their right to vote?",
+        "Should people be penalised if they don't vote in elections?",
+        "Can you separate an artist or entertainer's bad behaviour from their art?",
+        "What's more attractive in a partner?",
+        "Do you think social media is contributing to Fake News?",
+        "Do you think companies should allow employees to have paid period leave?",
+        "What do you think about gender-neutral passports?",
+        "How often do you speak to your parents?",
+        "Would you be open to a long-distance relationship?",
+        "How do you feel about having joint bank accounts in a long-term relationship?",
+        "How would you feel if your partner earned more money than you?",
+        "Is it important to you that your partner practises the same religion as you?",
+        "Are you concerned about climate change?",
+        "Do you prefer that your date shares your political views?",
+        "Would you date someone who was in considerable debt?",
+        "Is it wrong to cultivate or manufacture illegal drugs?",
+        "Should partners know one another's passwords?",
+        "What would you do if someone flirted with someone else while on a date with you?",
+        "Do you think catcalling is a form of harassment?",
+        "Do you have faith in humanity?",
+        "What do you think of therapy?",
+        "What do you think is the best way to connect with someone you're interested in?",
+        "Do you believe most disagreements happen because people aren't logical?",
+        "Could you be in a committed relationship with someone who regularly smokes weed?",
+        "Would you date someone who did not support the Black Lives Matter movement?",
+        "Would you date someone who did not support the #MeToo movement?",
+        "Do you think it's important to challenge typical gender roles in dating?",
+        "Would you be upset if your partner sat on someone else's lap?",
+        "Would you consider dating someone who has no interest in sex and experiences no sexual attraction?",
+        "Do you think the military should ban transgender people from service?",
+        "How much have your values changed since you were 16?",
+        "Should bathrooms be gender-neutral?",
+        "Is mansplaining a thing?",
+        "Would you consider yourself a feminist?",
+        "Should we be fighting to close the gender wage gap?",
+        "Are you open to a casual relationship (i.e. more than a hookup, less than a significant other)?",
+        "Should abortion be legal?",
+        "Should the government be allowed to use enhanced interrogation techniques when dealing with potential terrorists?",
+        "Should the government require children to be vaccinated for preventable diseases?",
+        "How do you feel about laws which block transgender individuals from using public bathrooms that match their gender identity?",
+        "Can you think of someone that you truly hate, not just severely dislike?",
+        "Can you think of someone who hates or seriously dislikes you?",
+        "If your partner pulled out a gram of cocaine and a mirror, how would you react?",
+        "Is intoxication ever an acceptable excuse for behaving stupidly?",
+        "Is it possible for someone to really be 'too nice'?",
+        "Do you have a problem with racist jokes?",
+        "Are spirituality and religion one and the same?",
+        "How important is it to you that your partner takes care of their body (i.e. working out, maintaining a healthy and attractive physique)?",
+        "Would you say your actions are guided more by your head or your heart?",
+        "Would you date someone who's smart but achieved nothing in life?",
+        "Imagine you hit it off online and arrange to meet someone several days in advance. At the last minute, they cancel, explaining that they are simply too tired. Would you consider rescheduling?",
+        "Would you consider having a serious relationship with an active porn star?",
+        "Could you date someone who is or was any sort of sex worker?",
+        "Who are you most likely to reveal a dark, provocative secret to?",
+        "Did you have a dysfunctional upbringing?",
+        "Have you ever been arrested?",
+        "On a scale of 1 to 8, with 1 being exclusively straight and 8 exclusively gay, where do you fall?",
+        "Is Satanism acceptable?",
+        "Would dealing face-to-face with someone with an impediment (nervous facial tic, bad stutter) make you uncomfortable or frustrated?",
+        "Would it ever be okay to break up with someone by email or text?",
+        "If you meet someone who is everything you are looking for, except for their body type, do you give them a chance?",
+        "Do you believe in some kind of a spiritual, cosmic force outside the realm of most modern religion?",
+        "Were you picked on a lot in school?",
+        "Do you still have any kind of feelings - romantic or sexual - for any of your exes?",
+        "Can anything be made the subject of a joke?",
+        "How important is religion/God in your life?"
+],
+      2: [
+        "Have you ever cheated on a partner?",
         "Have you ever had a crush on a friend's partner or ex?",
         "What is the boldest move you have ever made to flirt with someone?",
         "What is a secret you kept from your parents that they still don't know?",
-        "Which person in this room do you think is the best kisser?",
+        "How good a kisser do you think I am?",
         "What is the most adventurous place you have ever hooked up with someone?",
         "Have you ever been caught doing something you shouldn't have been?",
         "What is a turn-on that people are usually surprised to hear you have?",
         "Have you ever sent a risky text or photo to the wrong person?",
         "What is the shortest time it took you to sleep with someone after meeting them?",
-        "Who in this room would you most likely kiss if the lights went out for 10 seconds?",
+        "Would you trust yourself in a dark room with me for 10 minutes?",
         "What is the wildest night you've ever had that you barely remember—or wish you could forget?",
         "Have you ever been in a love triangle or had a secret fling?",
         "What is one thing you definitely want to try in the bedroom that you haven't yet?",
-        "What is a romantic gesture that instantly melts you—no matter who does it?"
-      ]
+        "What is the most people you have ever had sex with simultaneously?",
+        "What is something popular in sex that you don't really enjoy?",
+        "Do you think the type of porn someone likes says a lot about them?",
+        "What is the best porn video you've ever seen?",
+        "Who is your favourite porn star?",
+        "What is your favourite kind of porn?",
+        "Name your top 3 kinks.",
+        "What is a complete no-no in bed?",
+        "What is your favourite sexual position?",
+        "Are you more dominant, submissive, or a switch?",
+        "Have you ever paid for sex?",
+        "What was your BEST sexual experience?",
+        "What was your WORST sexual experience?",
+        "What was your FIRST sexual experience like?",
+        "Does size matter?",
+        "What was your most awkward sexual encounter?",
+        "Have you ever had sex in public?",
+        "What is a sexual fantasy you've never told a partner about?",
+        "Have you ever faked an orgasm, and why?",
+        "What is the longest you've ever gone without sex?",
+        "What is the longest you've ever gone without masturbating?",
+        "Do you prefer morning sex, afternoon quickies, or late-night sessions?",
+        "What is your favourite part of foreplay?",
+        "Have you ever used sex toys with a partner, or is there one you would like to try?",
+        "What is the hottest non-sexual thing someone can do to turn you on?",
+        "Have you ever had a one-night stand that turned into a serious relationship?",
+        "What is your biggest sexual dealbreaker on a first hookup?",
+        "Do you like dirty talk in bed, and what kind of things work for you?",
+        "Have you ever hooked up with someone whose name you forgot the next morning?",
+        "What is the fastest way someone can make you lose interest during a date?",
+        "Have you ever watched porn together with a partner?",
+        "What is your favourite body part to have kissed or touched?",
+        "Have you ever had a friends-with-benefits arrangement?",
+        "How important is sexual chemistry compared to emotional connection for you?",
+        "What is the most spontaneous sexual encounter you've ever had?",
+        "Do you prefer lights on, lights off, or dim mood lighting during sex?",
+        "What roleplay would you like to try the most?",
+        "Have you ever dated someone purely because the sex was incredible?",
+        "What is your go-to move when you want to initiate sex with a partner?",
+        "Have you ever been walked in on while having sex?",
+        "How many dates do you usually wait before sleeping with someone new?",
+        "What is a sexual boundary you used to have that you've since changed your mind about?",
+        "Do you enjoy blindfolds, handcuffs, or light bondage?",
+        "Have you ever sent or received nudes while at work?",
+        "Have you ever masturbated at work?",
+        "Have you ever had sex with a colleague?",
+        "What is the biggest misconception people have about what you're like in bed?",
+        "Have you ever had sex on a first date and immediately regretted it?",
+        "What kind of music, if any, do you like playing during sex?",
+        "Have you ever skinny-dipped or hooked up in the water?",
+        "What is something a partner did in bed that completely blew your mind?",
+        "What is your favourite way to be seduced after a long day?",
+        "Have you ever had a crush on someone completely off-limits?",
+        "Do you prefer slow, sensual sex or rough, passionate sex?",
+        "What is the riskiest place you've ever sexted someone from?",
+        "Have you ever used food during sex?",
+        "What is one sexual skill you're genuinely proud of?",
+        "Have you ever broken up with someone because of sexual incompatibility?",
+        "What is your honest opinion on shower sex: hot or overrated?",
+        "Have you ever filmed or photographed yourself with a partner?",
+        "What is the most memorable compliment someone has given you after sex?",
+        "Do you like aftercare and cuddling right after sex, or do you prefer space?",
+        "Have you ever had a secret workplace romance or hookup?",
+        "What outfit or piece of lingerie drives you wild on a partner?",
+        "How do you feel about edging?",
+        "What is the boldest thing you've ever whispered in someone's ear?",
+        "Would you rather have mind-blowing sex once a month or decent sex every day?",
+        "What is one thing you wish more people knew about pleasing you in bed?",
+        "Have you ever fantasised about someone else while having sex?",
+        "What is the biggest age gap you have ever had with a sexual partner?",
+        "Does being in a potentially dangerous situation excite you?",
+        "What is your limit for public displays of affection?",
+        "What is the craziest or weirdest sexual fantasy you've ever had?",
+        "What is one physical attribute that completely turns you off, even if it's a secret?",
+        "What is one physical attribute that is an instant turn-on for you?",
+        "Does sex need penetration to be completely satisfying?",
+        "Have you ever hooked up with someone famous?",
+        "Were you ever hit on by a celebrity?",
+        "What is the longest a single hookup or session has ever lasted for you?",
+        "Have you ever had a crush on a friend's sibling?",
+        "Is there any film scene you would like to recreate in real life?",
+        "Do you prefer taking control in bed or letting your partner lead?",
+        "Have you ever made out with someone just to make someone else jealous?",
+        "What is a subtle gesture that instantly makes someone more attractive to you?",
+        "Have you ever had a holiday fling that you still think about?",
+        "What is the boldest dare you have ever accepted in a party game?",
+        "Do you enjoy teasing and building tension all day before getting intimate?",
+        "Have you ever woken up next to someone and realised you didn't know their surname?",
+        "Have you ever tried a marijuana sex product (cannabis lube, condoms, dildos)?",
+        "Is it possible for friends to start having casual sex without affecting other aspects of their relationship?",
+        "Is a tongue stud a turn-on?",
+        "Could you date a stripper?",
+        "Would you date someone who is the same sexual position as you?",
+        "Do you enjoy using sex toys with a partner?",
+        "Do you always practice safe sex?",
+        "Do you enjoy foreplay or sex more?",
+        "Do you prefer to be a big spoon or little spoon?",
+        "Is foreplay necessary for good sex?",
+        "Would you rather be tied up during sex, do the tying or avoid bondage?",
+        "If you had a dream in which you were having sex with a close friend, would you tell them about it?",
+        "Are you kinky?",
+        "Have you ever fantasised about hooking up with a co-worker?",
+        "What's your opinion of the phrase \"making love\" when it refers to sex?",
+        "What do you think of the idea of having sex with someone wearing some type of costume?",
+        "Which is better: sex without sleeping together or sleeping together without sex?",
+        "Do you ever send naked selfies?",
+        "How do you feel about using blindfolds in bed?",
+        "Are you turned on by feet?",
+        "Are you turned on by sex in public?",
+        "How important is it for you to help give your partner an orgasm?",
+        "Would you ever consider making a sex video with your partner?",
+        "Would you consider being part of a throuple (a three-person couple)?",
+        "Would receiving a massage from someone very attractive make you horny?",
+        "How experienced in sex do you consider yourself to be?",
+        "Do you prefer hardcore or softcore when it comes to your porn?",
+        "How often do you masturbate?",
+        "Do you own any sexy underwear?",
+        "How important is it that your partner is shaved/groomed downstairs?",
+        "Do you enjoy giving oral sex?",
+        "Have you ever been to, or would you consider going to, a sex party?",
+        "Have you been or would you consider going to a sex party?",
+        "How much communication is ideal during sex?",
+        "Have your sexual interests become kinkier as you've grown older?",
+        "Would you consider dating someone who is much kinkier than you are?",
+        "Would you engage in a threesome?",
+        "Do you look better dressed or naked?",
+        "Do you enjoy meaningless sex?",
+        "Imagine that your partner does not enjoy performing oral sex and refuses to ever perform it on you. How disappointed would you be?",
+        "Are you cut or uncut?",
+        "How do you feel about rimming - both giving and receiving?",
+        "Orgasms are clearly the most important part of sex. Agree or disagree?",
+        "Do you find body hair attractive?",
+        "Is the idea of being kissed in the rain a turn-on or turn-off?",
+        "Are you fetish-friendly?",
+        "How would overhearing a sexual encounter make you feel?",
+        "Would you like to receive pain during sex?",
+        "Do you think you can tell how good someone is at sex by how they move on the dance floor?",
+        "Do you enjoy being naked?"
+]
     };
 
     const CHALLENGES = [
-      "Sing the chorus of a pop song without using any words (only humming).",
-      "Dance for 1 minute with no music as if you're in a club.",
-      "Tell an embarrassing 1-minute story about yourself.",
-      "Do your best impression of another player in the room until someone guesses who it is.",
-      "Maintain unbroken eye contact with the player across from you for 60 seconds without laughing.",
-      "Give a dramatic 1-minute speech about why you should be elected President of this room.",
-      "Let the group choose a contact in your phone and send them a harmless, cryptic emoji.",
-      "Speak in an accent of the group's choice for the next 60 seconds.",
-      "Describe your dating life using only movie titles for 1 minute.",
-      "Compliment every single player in the room without repeating the same adjective twice."
-    ];
+      "Whisper my best physical attribute in my ear for one minute",
+      "Tell an embarrassing 1-minute story about yourself",
+      "Maintain unbroken eye contact with me while saying what you like the most about me",
+      "Let me pick a contact on your phone so you can send a cryptic sticker or emoji",
+      "Describe your dating life using only film titles for 1 minute",
+      "Show me your favourite photo of yourself",
+      "Pick a hot photo you've received in the past",
+      "Name one quality in a close friend that you secretly wish you had yourself",
+      "Send a voice note to a friend telling them why you appreciate them right now",
+      "Describe how our friendship or connection would look as a film plot in 30 seconds",
+      "Admit one thing you've never told your closest friend because you didn't want to hurt them",
+      "Scroll to your oldest message thread and read the last three texts aloud",
+      "Tell me which of your friends you'd trust with a secret at 3am and why",
+      "Call or text a friend right now to ask what your most noticeable habit is",
+      "Pick a song that sums up our dynamic and play the first 30 seconds of it",
+      "Share one unspoken rule you have for the people in your inner circle",
+      "Show me the last message you sent on a dating app or to someone you fancied",
+      "Describe your ideal first date from start to finish in under 60 seconds",
+      "Give me your most honest 60-second dating-profile review of yourself",
+      "Read out the boldest opening line you've ever sent or received",
+      "Show me the photo on your camera roll that best represents your dating energy",
+      "Hold my hand for 60 seconds and tell me what makes you feel truly safe with someone",
+      "Give me a 60-second pep talk as if I were your partner having a terrible day",
+      "Whisper a fantasy you've never acted on in my ear for 60 seconds",
+      "Trace your favourite spot on my neck, shoulder, or hand with your fingertips",
+      "Tell me the boldest compliment you'd give me if there were no filter tonight",
+      "Pick a song from your playlist that sets the mood for intimacy and play 30 seconds",
+      "Look me in the eyes and say what turns you on most about someone's confidence",
+      "Kiss my hand, cheek, or neck slowly... your choice of where and for how long",
+      "Show me the last note you wrote to yourself in your phone's notes app",
+      "Describe your personality in 3 honest words, then let me add a fourth",
+      "Give me a shoulder massage for 60 seconds",
+      "You have 60 seconds to try to give me chills",
+      "Give me a hair or head cuddle for 60 seconds",
+      "Hold my gaze silently for 60 seconds without looking away",
+      "Rest your forehead against mine for 30 seconds and breathe in sync",
+      "Show me a photo from a trip or moment that genuinely changed you",
+      "Tell me in one minute what first drew your attention to me",
+      "Let me listen to the last song you played when you needed comfort",
+      "Slowly trace the lines on the palm of my hand for 60 seconds",
+      "Share one voice memo or saved audio clip that means a lot to you",
+      "Whisper something you've wanted to say to me tonight but held back",
+      "Sit close enough that our shoulders touch and stay quiet for one minute",
+      "Show me the last photo you took that you never posted anywhere",
+      "Give my hands a slow, mindful massage for 60 seconds",
+      "Pick a photo of me (or take one now) and tell me what you notice in it",
+      "Play 30 seconds of a song you'd want playing during a slow dance with me",
+      "Read aloud a short message or text you've kept because it meant so much",
+      "Describe the exact moment tonight when you felt most drawn to me",
+      "Let me pick a scent on you (wrist, neck, or collar) and take a slow breath",
+      "Interlace your fingers with mine and squeeze once for each word of a compliment",
+      "Give me a slow hug for 30 seconds without letting go first",
+      "Write a one-sentence note on my phone that I'm only allowed to read tomorrow",
+      "Trace your thumb lightly along my jawline or wrist while keeping eye contact",
+      "Stare into my eyes and deliver your cheesiest compliment without laughing",
+      "Re-enact the exact look you give someone across a room when you're interested",
+      "Give me a painfully honest 60-second Google review of my flirting style so far",
+      "Deliver a 30-second dramatic film trailer voiceover about our connection",
+      "Hold my hand and pitch me like a rare luxury item at a high-stakes auction",
+      "Rename your contact in my phone to whatever vibe we're having tonight"
+];
 
     const DILEMMAS = [
-      "Would you rather know every secret your friends keep from you, or never be lied to again?",
-      "Would you rather have an ex read your entire journal, or let this room read your last 20 texts?",
-      "Would you rather be hopelessly desired by someone you don't love, or deeply love someone who barely notices you?",
-      "Would you rather relive your worst heartbreak once, or forget your best romantic memory forever?",
-      "Would you rather always have to say what you're really thinking, or never be able to confess a crush?",
-      "Would you rather date someone wildly spontaneous and unreliable, or completely predictable and safe?",
-      "Would you rather give up physical intimacy for a year, or give up deep emotional conversations for a year?",
-      "Would you rather find out your partner kissed someone at a party, or emotionally bonded with someone else for months?",
-      "Would you rather have amazing chemistry with zero compatibility, or perfect compatibility with zero spark?",
-      "Would you rather stay friends with every ex forever, or vanish from their memory completely?"
-    ];
+      "Know every secret your friends keep from you, or never be lied to again?",
+      "Letting an ex read your entire diary, or letting me read your last 20 texts?",
+      "Is it worse to be hopelessly desired by someone you don't love, or to deeply love someone who barely notices you?",
+      "Relive your worst heartbreak once, or forget your best romantic memory forever?",
+      "Always have to voice what you're really thinking, or never be able to confess a crush?",
+      "Who would you rather date: someone wildly spontaneous and unreliable, or someone completely predictable and safe?",
+      "Which could you more easily give up for a year: physical intimacy or deep emotional conversations?",
+      "Amazing chemistry with zero compatibility, or perfect compatibility with zero spark?",
+      "Stay friends with every ex forever, or vanish from their memory completely?",
+      "What's worse: burning a book or burning a flag?",
+      "Partner with someone who challenges you constantly, or someone who brings you effortless peace?",
+      "Tell a painful truth that might end a relationship, or keep a gentle lie that preserves it?",
+      "Which hurts more in dating: being ghosted after months together, or being kept around out of convenience?",
+      "Have a partner who is fiercely loyal but emotionally guarded, or openly affectionate but easily distracted?",
+      "In a relationship, is it better to share every password and device, or keep a strict zone of personal privacy?",
+      "Which is harder to rebuild after a mistake: broken trust or lost attraction?",
+      "Date someone whose life goals clash with yours, or someone whose daily habits drive you crazy?",
+      "If you knew a relationship would end in 3 years, would you still enter it for the memories?",
+      "Choose a partner who always agrees to keep the peace, or one who argues every point with passion?",
+      "Have a partner who remembers every tiny detail about you, or one who surprises you with grand gestures?",
+      "Is it better to date your exact opposite to grow, or your mirror image to feel understood?",
+      "Would you rather your partner be brutally honest about your flaws, or endlessly encouraging even when you're wrong?",
+      "Which is harder to accept in a partner: a messy past they've outgrown, or an uncertain future they can't plan?",
+      "Would you prefer a love that feels like a slow-burn friendship, or an instant, overwhelming spark?",
+      "On a significant other: Financial irresponsibility or emotional unavailability?",
+      "Is it better to say 'I love you' too soon and risk awkwardness, or wait until you're 100% certain?",
+      "Would you rather know every person your partner has ever loved, or know nothing about their past?",
+      "Which is harder to forgive: a partner who forgets your biggest milestone, or one who shares your private secret?",
+      "If you could see a relationship's exact expiration date before starting, would you look?",
+      "What's more important on a first date: effortless conversation or unmistakable physical chemistry?",
+      "Have 3 ride-or-die friends for life, or a wide circle of twenty fun acquaintances?",
+      "Tell your best friend their partner is bad for them and risk the friendship, or stay silent and watch?",
+      "Which is worse: someone who always cancels last minute, or someone who only calls when they need something?",
+      "Is it better to have friends who push you to be better, or friends who accept you exactly as you are?",
+      "Keep a childhood friend you've outgrown out of loyalty, or let the friendship fade naturally?",
+      "Would you rather be the friend everyone comes to for advice, or the one who always brings the fun?",
+      "If you overheard someone criticising your friend, would you defend them loudly or tell your friend privately?",
+      "Which is harder: apologising first when you know you're partly right, or accepting an apology that feels half-hearted?",
+      "Would you tell a friend if they were the toxic one in their relationship, even if they'd resent you for it?",
+      "Choose a friend who is brutally honest to your face, or one who always takes your side no matter what?",
+      "Have a friend group where everyone is wildly different, or one where everyone shares your exact worldview?",
+      "Which is a bigger betrayal from a friend: dating your ex without asking, or taking credit for your idea?",
+      "Would you rather host every gathering so you control the vibe, or always be the guest who can leave anytime?",
+      "Is it worse to outgrow a best friend slowly, or have one explosive fight that ends everything overnight?",
+      "Would you take the blame to protect a friend from a minor consequence, or let them face it to learn?",
+      "Which reveals more about someone: how they treat strangers when rushed, or how they talk about people who aren't there?",
+      "If you could guarantee one friend's success at the cost of never speaking to them again, would you do it?",
+      "Would you rather be known as the most dependable person in the room, or the most inspiring?",
+      "If a friend embarrassed you in public as a joke, would you laugh it off or address it right away?",
+      "Choose between never feeling lonely again, or never feeling misunderstood again?",
+      "Which is harder to live without: personal freedom or deep security?",
+      "Would you rather achieve a goal nobody knows about, or be praised for something you didn't fully earn?",
+      "Is it more important to be right, or to be kind when the two collide?",
+      "If you could erase one regret from your past, would you, even if it erased the lesson you learned?",
+      "Live a short, extraordinary life full of risk, or a long, peaceful life with few regrets?",
+      "Which is worse: wasting potential out of fear, or chasing a dream that hurts people you love?",
+      "If you found a wallet with £1,000 and an ID, would you return it untouched?",
+      "Is loyalty to family unconditional, or must it be earned like any other relationship?",
+      "Would you rather know the exact date of your death, or know the exact cause?",
+      "Which matters more when judging an action: the person's intention, or the actual outcome?",
+      "Have total financial freedom with no free time, or modest means with complete control over your schedule?",
+      "Is it better to be feared for your boundaries, or loved for your generosity?",
+      "Would you rather have people remember you as brilliant, or remember you as deeply kind?",
+      "If you could read minds for one day, would you use it on strangers, friends, or the person you love?",
+      "Which is harder to admit: that you were wrong about someone, or that you were wrong about yourself?",
+      "Do you believe everything happens for a reason, or that we create meaning out of random chaos?",
+      "Would you give up social media and smartphones forever if it meant deeper real-world presence?",
+      "Which is a stronger sign of maturity: controlling your anger, or walking away from things that don't deserve your energy?",
+      "If a family member believed something awful, would you call them out at dinner or just let it go?",
+      "Would you rather be the smartest person in a room, or the one who asks the best questions?",
+      "Is privacy a fundamental right even if you have nothing to hide, or should transparency come first?",
+      "Which scares you more: never finding your true purpose, or finding it too late to pursue it?",
+      "Would you accept a dream job at a company whose ethics you quietly disagree with?",
+      "Is it better to forgive someone who never apologised for your own peace, or wait for real accountability?",
+      "Which defines a person more: their proudest achievement, or how they handle their worst failure?",
+      "Would you rather have 10 years of effortless happiness, or 20 years of meaningful struggle and growth?",
+      "If you could anonymously donate a fortune or publicly build a legacy, which would you choose?",
+      "Which is harder to resist: the urge to fit in, or the urge to stand out?",
+      "Would you rather leave behind a world that remembers your name, or a few people whose lives you quietly changed?",
+      "If you had to live by one rule forever: never lie to others, or never lie to yourself?",
+      "Which superpower would you rather have: flight or invisibility?",
+      "Would you rather go home for the holidays or travel somewhere else?",
+      "Your partner is offered their dream job overseas for 3 years: would you uproot your life to go, or try long-distance?",
+      "Bigger deal: sharing your bed or sharing your history in bed?",
+      "Your family dog or cat is diagnosed with an illness and the vet bill will be £2,000: what would you do?",
+      "If someone you loved was banned from entering your country, what would you do?",
+      "If you had a sexual fantasy that you know your partner is turned off by, would you bring it up anyway or keep it to yourself?",
+      "Which is worse: being too much of a dreamer or too cynical?",
+      "Would you rather have your dream job or your soul mate for the rest of your life?",
+      "Which is more important to you: developing yourself or developing friendships?",
+      "Would you prefer to find someone who will shake your life up or make it more peaceful?",
+      "If your partner couldn't stand one of your closest friends and made you choose, who would you pick?",
+      "If a close friend's partner was really attractive and wanted to hook up with you, would you do it if your friend would never find out?",
+      "Would you rather be omnipotent (all-powerful) or omniscient (all-knowing)?",
+      "Would you rather date someone very fit, but obsessed with body image or someone more laid back about body image, but a little more unfit?",
+      "Is it easier to love or to hate?",
+      "Would you prefer your partner to be shorter or taller than you?",
+      "Would you rather be responsible for cooking or cleaning forever?",
+      "You're driving, and you hit an animal. You don't know how badly it's hurt. Do you kill it or leave it?",
+      "Which would you rather choose: peace on Earth or loads of money?",
+      "Would you prefer to be a financial success or to remain true to your principles?",
+      "Would you prefer someone extremely mellow or extremely hyper?",
+      "Would you rather know everything about your mate, or be regularly surprised?",
+      "Would you rather date someone extremely hot or extremely honest?"
+];
 
     // =========================================================================
     // STATE & SESSION PERSISTENCE
@@ -961,13 +1645,17 @@
     const DEFAULT_STATE = {
       screen: 'home',
       heatLevel: 0,
-      randomMode: false,
+      selectedHeatLevels: [0, 1, 2],
+      randomMode: true,
       selectedTokenIds: [],
+      tokenOrder: [],
       playerNames: {},
       players: [],
       currentPlayerIndex: 0,
       currentQuestion: '',
       usedQuestions: { 0: [], 1: [], 2: [] },
+      usedChallenges: [],
+      usedDilemmas: [],
       answeredCounts: { 0: 0, 1: 0, 2: 0 },
       dontAskTurnUp: false,
       promptedTiers: { 0: false, 1: false },
@@ -1002,7 +1690,24 @@
     // =========================================================================
     // INITIALIZATION & NAVIGATION
     // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function ensureShuffledTokenOrder() {
+      if (!Array.isArray(state.tokenOrder) || state.tokenOrder.length !== PLAYER_TOKENS.length) {
+        state.tokenOrder = shuffleArray(PLAYER_TOKENS.map(t => t.id));
+        saveState();
+      }
+    }
+
     function init() {
+      ensureShuffledTokenOrder();
       renderTokenGrid();
       updateResumeHint();
       if (state.screen && state.screen !== 'home' && state.players.length >= 2) {
@@ -1072,7 +1777,9 @@
       const grid = document.getElementById('token-grid');
       if (!grid) return;
 
-      grid.innerHTML = PLAYER_TOKENS.map(tok => {
+      ensureShuffledTokenOrder();
+      const orderedTokens = state.tokenOrder.map(id => PLAYER_TOKENS.find(t => t.id === id)).filter(Boolean);
+      grid.innerHTML = orderedTokens.map(tok => {
         const selected = state.selectedTokenIds.includes(tok.id);
         const savedName = (state.playerNames && state.playerNames[tok.id]) ? state.playerNames[tok.id] : '';
         return `
@@ -1133,84 +1840,128 @@
     }
 
     // =========================================================================
-    // CONTINUOUS 3-POINT HEAT BAR (Icons & Labels OUTSIDE and BELOW)
+    // MULTI-SELECT HEAT OPTIONS (1, 2, or 3 Pools)
     // =========================================================================
+    function ensureValidHeatSelection() {
+      if (!Array.isArray(state.selectedHeatLevels) || state.selectedHeatLevels.length === 0) {
+        state.selectedHeatLevels = [0, 1, 2];
+      }
+      state.randomMode = state.selectedHeatLevels.length > 1;
+    }
+
     function renderHeatBar(containerId, compact) {
       const container = document.getElementById(containerId);
       if (!container) return;
 
-      const positions = [16.66, 50, 83.33];
-      const fillWidth = positions[state.heatLevel] ?? 16.66;
-      const knobLeft = `${fillWidth}%`;
-      const activeTier = HEAT_TIERS[state.heatLevel];
-      const isRandomCompact = compact && state.randomMode;
+      if (compact) {
+        ensureValidHeatSelection();
+      } else if (!Array.isArray(state.selectedHeatLevels)) {
+        state.selectedHeatLevels = [0, 1, 2];
+      }
+      const selected = state.selectedHeatLevels;
 
+      if (!compact) {
+        container.innerHTML = HEAT_TIERS.map(tier => {
+          const isSelected = selected.includes(tier.id);
+          return `
+            <button
+              onclick="toggleHeatLevel(${tier.id})"
+              class="heat-tier-card ${isSelected ? 'selected' : ''} w-full rounded-2xl p-3.5 flex items-center gap-3.5 text-left"
+              style="--tier-color: ${tier.color}; --tier-glow: ${tier.glow};">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0 border border-white/15 bg-white/5">
+                ${tier.icon}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-sm font-extrabold text-white tracking-tight">${tier.label}</div>
+                <div class="text-xs text-slate-400 leading-snug">${tier.subtitle}</div>
+              </div>
+              <div class="w-6 h-6 rounded-full flex items-center justify-center border-2 shrink-0 transition"
+                   style="${isSelected ? `background:${tier.color}; border-color:${tier.color}; color:#0B0B10;` : 'border-color:rgba(255,255,255,0.22); color:transparent;'}">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+            </button>
+          `;
+        }).join('');
+        return;
+      }
+
+      // Compact in-game pool toggle bar
       container.innerHTML = `
-        <div class="w-full px-1">
-          ${isRandomCompact ? `<div class="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-sky-400 mb-2">🎲 Random Mix — All 3 Levels</div>` : ''}
-          <div class="relative w-full ${compact ? 'h-4' : 'h-6'} heat-progress-track rounded-full overflow-visible flex items-center cursor-pointer"
-               onclick="handleHeatTrackClick(event, this)">
-            <div class="h-full rounded-full heat-progress-fill" style="width: ${fillWidth}%;"></div>
-
-            <!-- 3 snap-point markers -->
-            <span class="absolute left-[16.66%] -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white/50 pointer-events-none"></span>
-            <span class="absolute left-[50%] -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white/50 pointer-events-none"></span>
-            <span class="absolute left-[83.33%] -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white/50 pointer-events-none"></span>
-
-            <!-- Circular Slider Knob -->
-            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 ${compact ? 'w-6 h-6' : 'w-8 h-8'} rounded-full heat-slider-knob flex items-center justify-center pointer-events-none z-10"
-                 style="left: ${knobLeft};">
-              <span class="${compact ? 'text-[11px]' : 'text-sm'} leading-none">${activeTier.icon}</span>
-            </div>
-          </div>
-
-          <!-- Icons and Text OUTSIDE the bar and BELOW each point -->
-          <div class="grid grid-cols-3 gap-1 ${compact ? 'mt-2.5' : 'mt-4'}">
-            ${HEAT_TIERS.map(tier => {
-              const active = state.heatLevel === tier.id;
-              return `
-                <button onclick="setHeatLevel(${tier.id})" class="flex flex-col items-center justify-start gap-0.5 py-1 rounded-xl transition-all active:scale-95 ${active ? 'opacity-100 text-white' : 'opacity-45 hover:opacity-80 text-slate-300'}">
-                  <span class="${compact ? 'text-base' : 'text-xl'} leading-none">${tier.icon}</span>
-                  <span class="${compact ? 'text-[10px]' : 'text-xs'} font-extrabold tracking-tight leading-tight text-center">${tier.label}</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          ${HEAT_TIERS.map(tier => {
+            const inPool = selected.includes(tier.id);
+            const isCurrent = state.heatLevel === tier.id;
+            return `
+              <button
+                onclick="toggleHeatLevel(${tier.id})"
+                class="heat-pill-btn ${inPool ? 'active-pool' : ''} ${isCurrent ? 'is-current-heat' : ''} py-2 px-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 active:scale-95"
+                style="--tier-color: ${tier.color}; --tier-glow: ${tier.glow};">
+                <span class="text-base leading-none">${tier.icon}</span>
+                <span class="text-[10px] font-extrabold text-white tracking-tight leading-tight text-center">${tier.label}</span>
+              </button>
+            `;
+          }).join('')}
         </div>
       `;
     }
 
-    function handleHeatTrackClick(e, el) {
-      const rect = el.getBoundingClientRect();
-      const ratio = (e.clientX - rect.left) / rect.width;
-      const level = ratio < 0.333 ? 0 : (ratio < 0.666 ? 1 : 2);
-      setHeatLevel(level);
-    }
-
-    function setHeatLevel(level) {
-      if (!state.randomMode && state.heatLevel === level) return;
-      state.randomMode = false;
-      state.heatLevel = level;
+    function toggleHeatLevel(level) {
+      if (!Array.isArray(state.selectedHeatLevels)) {
+        state.selectedHeatLevels = [0, 1, 2];
+      }
+      const idx = state.selectedHeatLevels.indexOf(level);
+      if (idx >= 0) {
+        state.selectedHeatLevels.splice(idx, 1);
+      } else {
+        state.selectedHeatLevels.push(level);
+        state.selectedHeatLevels.sort((a, b) => a - b);
+      }
+      state.randomMode = state.selectedHeatLevels.length > 1;
       saveState();
 
       if (state.screen === 'heat') {
         renderHeatBar('setup-heat-bar-container', false);
       } else if (state.screen === 'game') {
+        ensureValidHeatSelection();
+        if (!state.selectedHeatLevels.includes(state.heatLevel)) {
+          drawNewQuestion();
+        }
         renderHeatBar('game-heat-bar-container', true);
-        drawNewQuestion();
         renderGameScreen();
       }
     }
 
-    function startRandomGame() {
-      if (state.selectedTokenIds.length < 2) return;
+    function selectAllHeats() {
+      state.selectedHeatLevels = [0, 1, 2];
       state.randomMode = true;
-      startGame(true);
+      saveState();
+      if (state.screen === 'heat') {
+        renderHeatBar('setup-heat-bar-container', false);
+      } else if (state.screen === 'game') {
+        renderHeatBar('game-heat-bar-container', true);
+      }
     }
 
-    function startGame(keepRandom = false) {
+    function deselectAllHeats() {
+      state.selectedHeatLevels = [];
+      state.randomMode = false;
+      saveState();
+      if (state.screen === 'heat') {
+        renderHeatBar('setup-heat-bar-container', false);
+      }
+    }
+
+    function startRandomGame() {
+      state.selectedHeatLevels = [0, 1, 2];
+      state.randomMode = true;
+      startGame();
+    }
+
+    function startGame() {
       if (state.selectedTokenIds.length < 2) return;
-      if (!keepRandom) state.randomMode = false;
+      ensureValidHeatSelection();
       state.players = state.selectedTokenIds.map(id => {
         const tok = PLAYER_TOKENS.find(t => t.id === id);
         const name = (state.playerNames && state.playerNames[id]) ? state.playerNames[id].trim() : '';
@@ -1223,16 +1974,17 @@
       state.dontAskTurnUp = false;
       drawNewQuestion();
       goToScreen('game');
+      playTurnRevealAnimation();
     }
 
     // =========================================================================
-    // 3-SEGMENT INLAID ELECTRIC-BLUE BEZEL SVG
+    // 4-SEGMENT INLAID ELECTRIC-BLUE BEZEL SVG
     // =========================================================================
     function buildTokenWithRingSVG(player, sizePx = 112) {
       const seg = player.segments || 0;
       const litColor = '#00D2FF';
       const offColor = 'rgba(148, 163, 184, 0.22)';
-      const glowStyle = seg === 3 ? 'filter: drop-shadow(0 0 10px rgba(0,210,255,0.75));' : '';
+      const glowStyle = seg === 4 ? 'filter: drop-shadow(0 0 10px rgba(0,210,255,0.75));' : '';
 
       return `
         <div class="relative flex items-center justify-center shrink-0" style="width:${sizePx}px; height:${sizePx}px; ${glowStyle}">
@@ -1240,13 +1992,16 @@
             <circle cx="50" cy="50" r="46" fill="#0F0C15" stroke="#334155" stroke-width="6"></circle>
             <circle class="ring-segment" cx="50" cy="50" r="44" fill="none"
               stroke="${seg >= 1 ? litColor : offColor}" stroke-width="6" stroke-linecap="butt"
-              stroke-dasharray="76 200.46" stroke-dashoffset="0"></circle>
+              stroke-dasharray="56 220.46" stroke-dashoffset="0"></circle>
             <circle class="ring-segment" cx="50" cy="50" r="44" fill="none"
               stroke="${seg >= 2 ? litColor : offColor}" stroke-width="6" stroke-linecap="butt"
-              stroke-dasharray="76 200.46" stroke-dashoffset="-92.15"></circle>
+              stroke-dasharray="56 220.46" stroke-dashoffset="-69.115"></circle>
             <circle class="ring-segment" cx="50" cy="50" r="44" fill="none"
               stroke="${seg >= 3 ? litColor : offColor}" stroke-width="6" stroke-linecap="butt"
-              stroke-dasharray="76 200.46" stroke-dashoffset="-184.3"></circle>
+              stroke-dasharray="56 220.46" stroke-dashoffset="-138.23"></circle>
+            <circle class="ring-segment" cx="50" cy="50" r="44" fill="none"
+              stroke="${seg >= 4 ? litColor : offColor}" stroke-width="6" stroke-linecap="butt"
+              stroke-dasharray="56 220.46" stroke-dashoffset="-207.345"></circle>
           </svg>
           <div class="absolute rounded-full overflow-hidden border-2"
                style="width:${sizePx * 0.7}px; height:${sizePx * 0.7}px; background:${player.bg}; border-color:${player.ring};">
@@ -1260,18 +2015,21 @@
     // MAIN GAME LOGIC
     // =========================================================================
     function drawNewQuestion() {
-      let level = state.heatLevel;
-      if (state.randomMode) {
-        const levelsWithUnused = [0, 1, 2].filter(lvl => (state.usedQuestions[lvl] || []).length < QUESTIONS[lvl].length);
+      ensureValidHeatSelection();
+      const allowed = state.selectedHeatLevels;
+      let level = allowed[0];
+
+      if (allowed.length > 1) {
+        const levelsWithUnused = allowed.filter(lvl => (state.usedQuestions[lvl] || []).length < QUESTIONS[lvl].length);
         if (levelsWithUnused.length === 0) {
-          state.usedQuestions = { 0: [], 1: [], 2: [] };
-          level = Math.floor(Math.random() * 3);
+          allowed.forEach(lvl => { state.usedQuestions[lvl] = []; });
+          level = allowed[Math.floor(Math.random() * allowed.length)];
         } else {
           level = levelsWithUnused[Math.floor(Math.random() * levelsWithUnused.length)];
         }
-        state.heatLevel = level;
       }
 
+      state.heatLevel = level;
       const pool = QUESTIONS[level];
       let used = state.usedQuestions[level] || [];
 
@@ -1287,6 +2045,125 @@
       saveState();
     }
 
+    // Pre-question animation: shows heat point being randomly selected (if 2 or 3 pools), then Asks -> Answers
+    let revealTimers = [];
+
+    function clearRevealTimers() {
+      revealTimers.forEach(t => clearTimeout(t));
+      revealTimers = [];
+    }
+
+    function skipRevealAnimation() {
+      clearRevealTimers();
+      const overlay = document.getElementById('overlay-turn-reveal');
+      if (overlay) {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
+    }
+
+    function playTurnRevealAnimation() {
+      clearRevealTimers();
+      const overlay = document.getElementById('overlay-turn-reveal');
+      const phaseHeat = document.getElementById('reveal-phase-heat');
+      const phaseTurn = document.getElementById('reveal-phase-turn');
+      const slotsEl = document.getElementById('reveal-heat-slots');
+      const winnerEl = document.getElementById('reveal-heat-winner');
+      if (!overlay || !phaseHeat || !phaseTurn) return;
+
+      const selected = state.selectedHeatLevels || [0, 1, 2];
+      const winningLevel = state.heatLevel;
+      const winningTier = HEAT_TIERS[winningLevel];
+
+      // Populate turn phase data
+      const player = state.players[state.currentPlayerIndex];
+      const askerIndex = (state.currentPlayerIndex - 1 + state.players.length) % state.players.length;
+      const asker = state.players[askerIndex];
+
+      const badgeEl = document.getElementById('reveal-selected-heat-badge');
+      badgeEl.innerHTML = `${winningTier.icon} ${winningTier.label}`;
+      badgeEl.style.borderColor = winningTier.color;
+      badgeEl.style.color = '#FFFFFF';
+      badgeEl.style.background = winningTier.glow;
+
+      document.getElementById('reveal-asker-token').innerHTML = buildTokenWithRingSVG(asker, 72);
+      document.getElementById('reveal-asker-name').textContent = getPlayerDisplayLabel(asker, askerIndex);
+      document.getElementById('reveal-answerer-token').innerHTML = buildTokenWithRingSVG(player, 96);
+      document.getElementById('reveal-answerer-name').textContent = getPlayerDisplayLabel(player, state.currentPlayerIndex);
+
+      // Show overlay
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+
+      const showTurnPhase = () => {
+        phaseHeat.classList.add('hidden');
+        phaseTurn.classList.remove('hidden');
+        phaseTurn.classList.add('flex', 'reveal-pop');
+        revealTimers.push(setTimeout(() => {
+          skipRevealAnimation();
+        }, 1200));
+      };
+
+      // If 2 or 3 pools selected, animate the random heat selection first
+      if (selected.length > 1) {
+        phaseTurn.classList.add('hidden');
+        phaseTurn.classList.remove('flex', 'reveal-pop');
+        phaseHeat.classList.remove('hidden');
+        winnerEl.textContent = '';
+
+        slotsEl.innerHTML = selected.map(lvl => {
+          const t = HEAT_TIERS[lvl];
+          return `
+            <div id="roulette-slot-${lvl}" class="rounded-2xl p-3 border-2 border-white/10 bg-[#0F0C15] opacity-45 flex flex-col items-center gap-1 transition-all duration-150"
+                 style="--tier-color:${t.color}; --tier-glow:${t.glow};">
+              <span class="text-2xl leading-none">${t.icon}</span>
+              <span class="text-[10px] font-extrabold text-white leading-tight">${t.label}</span>
+            </div>
+          `;
+        }).join('');
+        slotsEl.className = `w-full grid gap-2.5 mb-5 ${selected.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`;
+
+        const highlightSlot = (lvl) => {
+          selected.forEach(id => {
+            const el = document.getElementById(`roulette-slot-${id}`);
+            if (el) el.classList.toggle('roulette-slot-active', id === lvl);
+          });
+        };
+
+        const steps = 6;
+        let delay = 0;
+        for (let i = 0; i < steps; i++) {
+          const pick = selected[i % selected.length];
+          revealTimers.push(setTimeout(() => highlightSlot(pick), delay));
+          delay += 120 + i * 22;
+        }
+
+        revealTimers.push(setTimeout(() => {
+          highlightSlot(winningLevel);
+          winnerEl.textContent = `${winningTier.icon} ${winningTier.label}`;
+          winnerEl.style.color = winningTier.color;
+        }, delay));
+
+        revealTimers.push(setTimeout(showTurnPhase, delay + 550));
+      } else {
+        // Only 1 pool selected: show selected heat briefly, then turn
+        phaseTurn.classList.add('hidden');
+        phaseTurn.classList.remove('flex', 'reveal-pop');
+        phaseHeat.classList.remove('hidden');
+        slotsEl.className = 'w-full flex justify-center mb-4';
+        slotsEl.innerHTML = `
+          <div class="rounded-2xl px-6 py-4 border-2 roulette-slot-active flex flex-col items-center gap-1"
+               style="--tier-color:${winningTier.color}; --tier-glow:${winningTier.glow}; background:#0F0C15;">
+            <span class="text-3xl leading-none">${winningTier.icon}</span>
+            <span class="text-xs font-extrabold text-white">${winningTier.label}</span>
+          </div>
+        `;
+        winnerEl.textContent = winningTier.subtitle;
+        winnerEl.style.color = winningTier.color;
+        revealTimers.push(setTimeout(showTurnPhase, 650));
+      }
+    }
+
     function renderGameScreen() {
       const player = state.players[state.currentPlayerIndex];
       if (!player) return;
@@ -1300,17 +2177,17 @@
 
       document.getElementById('asker-player-ring-wrapper').innerHTML = buildTokenWithRingSVG(asker, 68);
       document.getElementById('asker-player-name').textContent = getPlayerDisplayLabel(asker, askerIndex);
-      document.getElementById('asker-player-progress').textContent = `${asker.segments} / 3`;
+      document.getElementById('asker-player-progress').textContent = `${asker.segments} / 4`;
       document.getElementById('active-player-ring-wrapper').innerHTML = buildTokenWithRingSVG(player, 96);
       document.getElementById('active-player-name').textContent = getPlayerDisplayLabel(player, state.currentPlayerIndex);
-      document.getElementById('active-player-progress').textContent = `${player.segments} / 3`;
+      document.getElementById('active-player-progress').textContent = `${player.segments} / 4`;
       document.getElementById('card-heat-dots').innerHTML = HEAT_TIERS.map(t => `
         <span class="w-2.5 h-2.5 rounded-full transition ${t.id <= state.heatLevel ? 'opacity-100 scale-110' : 'opacity-25 bg-slate-500'}"
               style="${t.id <= state.heatLevel ? `background:${t.color};` : ''}"></span>
       `).join('');
       document.getElementById('question-text').textContent = state.currentQuestion;
 
-      // Mini player strip with mini 3-segment rings
+      // Mini player strip with mini 4-segment rings
       const strip = document.getElementById('turn-order-strip');
       strip.innerHTML = state.players.map((p, i) => `
         <div class="flex flex-col items-center gap-0.5 shrink-0 transition ${i === state.currentPlayerIndex ? 'scale-105 opacity-100' : 'opacity-55'}">
@@ -1328,11 +2205,11 @@
       const player = state.players[state.currentPlayerIndex];
       if (!player) return;
 
-      player.segments = Math.min(3, player.segments + 1);
+      player.segments = Math.min(4, player.segments + 1);
       state.answeredCounts[state.heatLevel] = (state.answeredCounts[state.heatLevel] || 0) + 1;
       saveState();
 
-      if (player.segments >= 3) {
+      if (player.segments >= 4) {
         prepareChallengeRound();
         goToScreen('challenge-choice');
         return;
@@ -1341,7 +2218,9 @@
       const prompted = checkTurnUpPrompt();
       advanceToNextPlayer();
       drawNewQuestion();
+      renderHeatBar('game-heat-bar-container', true);
       renderGameScreen();
+      if (!prompted) playTurnRevealAnimation();
       if (prompted) saveState();
     }
 
@@ -1353,7 +2232,9 @@
       advanceToNextPlayer();
       drawNewQuestion();
       saveState();
+      renderHeatBar('game-heat-bar-container', true);
       renderGameScreen();
+      playTurnRevealAnimation();
     }
 
     function handleSkip() {
@@ -1363,7 +2244,9 @@
       player.segments = Math.max(0, player.segments - 1);
       drawNewQuestion();
       saveState();
+      renderHeatBar('game-heat-bar-container', true);
       renderGameScreen();
+      playTurnRevealAnimation();
     }
 
     function checkTurnUpPrompt() {
@@ -1423,10 +2306,20 @@
       goToScreen('challenge');
     }
 
+    function drawRandomNoRepeat(pool, usedKey) {
+      if (!Array.isArray(state[usedKey]) || state[usedKey].length >= pool.length) {
+        state[usedKey] = [];
+      }
+      const availableIdx = pool.map((_, i) => i).filter(i => !state[usedKey].includes(i));
+      const pickIdx = availableIdx[Math.floor(Math.random() * availableIdx.length)];
+      state[usedKey].push(pickIdx);
+      return pool[pickIdx];
+    }
+
     function prepareChallengeRound() {
       state.challengeMode = 'challenge';
-      state.currentChallenge = CHALLENGES[Math.floor(Math.random() * CHALLENGES.length)];
-      state.currentDilemma = DILEMMAS[Math.floor(Math.random() * DILEMMAS.length)];
+      state.currentChallenge = drawRandomNoRepeat(CHALLENGES, 'usedChallenges');
+      state.currentDilemma = drawRandomNoRepeat(DILEMMAS, 'usedDilemmas');
       resetTimer();
       saveState();
     }
@@ -1466,7 +2359,8 @@
       drawNewQuestion();
       saveState();
       goToScreen('game');
-      checkTurnUpPrompt();
+      const prompted = checkTurnUpPrompt();
+      if (!prompted) playTurnRevealAnimation();
     }
 
     // 60-Second Circular Timer
