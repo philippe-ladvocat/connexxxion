@@ -731,37 +731,95 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- MODAL: HOW TO PLAY?                        -->
+  <!-- MODAL: HOW TO PLAY? (4-Screen Carousel)    -->
   <!-- ========================================== -->
   <div id="modal-howto" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-sm board-surface rounded-3xl p-6 max-h-[88vh] overflow-y-auto">
+    <div class="w-full max-w-sm board-surface rounded-3xl p-6 flex flex-col max-h-[88vh] relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-400 via-purple-500 to-orange-500"></div>
+
+      <!-- Header -->
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+        <div class="flex items-center gap-2">
           <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 border border-sky-400/40 text-xs font-black">?</span>
-          How to Play?
-        </h3>
-        <button onclick="closeModal('modal-howto')" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 hover:text-white flex items-center justify-center text-lg">×</button>
+          <span id="howto-step-counter" class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">1 / 4</span>
+        </div>
+        <button onclick="closeModal('modal-howto')" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 hover:text-white flex items-center justify-center text-lg" aria-label="Close">×</button>
       </div>
 
-      <ul class="space-y-3 text-sm text-slate-200 leading-relaxed list-disc pl-4">
-        <li><strong class="text-white">Choose your Heat Level:</strong> Break the ice to start getting to know someone, Go deeper to create real intimacy, Heat on to move into spicy questions</li>
-        <li><strong class="text-white">Pick a player:</strong> choose your character and track each progress with a 4-segment ring</li>
-        <li>
-          <strong class="text-white">Questions:</strong> this is the main part of game
-          <ul class="list-disc pl-4 mt-1.5 space-y-1.5 text-slate-300 text-xs">
-            <li><strong class="text-[#00D2FF]">Answered:</strong> If you are happy with the other player's response, they get a segment to fill up their ring</li>
-            <li><strong class="text-amber-300">Deflected:</strong> They tried to go off on a tangent? Pick this one and they will lose one segment of their ring</li>
-            <li><strong class="text-rose-300">Skip:</strong> You get a new question but lose one segment of your ring</li>
-          </ul>
-        </li>
-        <li><strong class="text-white">Face the Challenge:</strong> When a player ring is full, they trigger a <span class="font-semibold text-white">CHALLENGE</span> round (with a 60-second timer) or a <span class="font-semibold text-white">DILEMMA</span> to put them against the wall</li>
-        <li>You can choose to turn up or down the heat at any time during the game, and will also be prompt to change it every 10 questions</li>
-      </ul>
+      <!-- Swipeable Track -->
+      <div id="howto-swipe-area" class="overflow-hidden w-full flex-1 select-none touch-pan-y">
+        <div id="howto-slides-track" class="flex transition-transform duration-300 ease-out" style="transform: translateX(0%);">
 
-      <div class="mt-6 flex flex-col gap-2">
-        <button onclick="closeModal('modal-howto')" class="btn-tactile w-full py-3 rounded-xl bg-white text-slate-950 font-extrabold uppercase tracking-wider text-xs">Got it</button>
-        <button onclick="closeModal('modal-howto'); confirmResetModal(true);" class="w-full py-2 text-[11px] font-semibold uppercase tracking-widest text-rose-400 hover:text-rose-300">Reset Game Session</button>
+          <!-- Screen 1 -->
+          <div class="w-full shrink-0 px-0.5 flex flex-col justify-center min-h-[240px] text-center">
+            <h3 class="text-xl font-black uppercase tracking-wider text-white mb-4">How to Play?</h3>
+            <p class="text-sm text-slate-200 leading-relaxed mb-4">
+              Connexxxion is a game to be played in person and help people get to know each other and creating deeper connections.
+            </p>
+            <p class="text-sm font-semibold text-sky-300 leading-relaxed">
+              Start by picking your characters and adding your names.
+            </p>
+          </div>
+
+          <!-- Screen 2 -->
+          <div class="w-full shrink-0 px-0.5 flex flex-col justify-center min-h-[240px] text-left">
+            <p class="text-sm text-slate-200 leading-relaxed mb-4">
+              Time to choose one or more options for your questions. Go with all of them for a more fun and surprising experience, or pick between:
+            </p>
+            <div class="space-y-2.5 text-xs text-slate-200">
+              <div class="board-inner rounded-xl p-3 border border-sky-400/25">
+                <strong class="text-sky-300">Break the ice</strong> — the option to start getting to know each other
+              </div>
+              <div class="board-inner rounded-xl p-3 border border-purple-400/25">
+                <strong class="text-purple-300">Go deeper</strong> — open up about your experiences and values
+              </div>
+              <div class="board-inner rounded-xl p-3 border border-orange-400/25">
+                <strong class="text-orange-300">Heat on</strong> — talk about dating, sex, relationships, no limits
+              </div>
+            </div>
+          </div>
+
+          <!-- Screen 3 -->
+          <div class="w-full shrink-0 px-0.5 flex flex-col justify-center min-h-[240px] text-left space-y-3 text-sm text-slate-200 leading-relaxed">
+            <p>
+              The fun starts! The game will tell you who will ask and who will answer, and the question category.
+            </p>
+            <p>
+              If the questioner is happy with the answer, the answerer’s ring gets a mark. If the question was <strong class="text-white">NOT</strong> successfully answered, the questioner can select <strong class="text-amber-300">Deflected</strong> and no mark is given. Or you can <strong class="text-rose-300">skip</strong> and go to the next question.
+            </p>
+            <p>
+              Once you successfully complete <strong class="text-[#00D2FF]">4 questions</strong>, your ring is completed and it’s time to do a challenge or answered a hard dilemma question.
+            </p>
+          </div>
+
+          <!-- Screen 4 -->
+          <div class="w-full shrink-0 px-0.5 flex flex-col items-center justify-center min-h-[240px] text-center">
+            <div class="text-4xl mb-4">✨</div>
+            <p class="text-lg font-extrabold text-white leading-snug">
+              That’s it. Have fun and enjoy your new connections!
+            </p>
+          </div>
+
+        </div>
       </div>
+
+      <!-- Pagination Dots -->
+      <div id="howto-dots" class="flex items-center justify-center gap-2 my-4"></div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2.5">
+        <button id="btn-howto-prev" onclick="howtoStep(-1)" class="hidden px-4 py-3 rounded-xl bg-white/10 text-slate-200 font-bold text-xs uppercase tracking-wider active:scale-95 transition">
+          ←
+        </button>
+        <button id="btn-howto-next" onclick="howtoStep(1)" class="btn-tactile flex-1 py-3 rounded-xl bg-white text-slate-950 font-extrabold uppercase tracking-wider text-xs flex items-center justify-center gap-1.5">
+          <span>Next</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <button onclick="closeModal('modal-howto'); confirmResetModal(true);" class="w-full mt-3 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-rose-400 hover:text-rose-300">
+        Reset Game Session
+      </button>
     </div>
   </div>
 
@@ -2409,7 +2467,69 @@
     // =========================================================================
     // MODALS
     // =========================================================================
-    function openHowToPlay() { openModal('modal-howto'); }
+    let howtoIndex = 0;
+    const HOWTO_TOTAL = 4;
+    let howtoTouchStartX = 0;
+
+    function openHowToPlay() {
+      howtoIndex = 0;
+      updateHowToCarousel();
+      openModal('modal-howto');
+    }
+
+    function howtoGoTo(idx) {
+      howtoIndex = Math.max(0, Math.min(HOWTO_TOTAL - 1, idx));
+      updateHowToCarousel();
+    }
+
+    function howtoStep(delta) {
+      if (howtoIndex === HOWTO_TOTAL - 1 && delta > 0) {
+        closeModal('modal-howto');
+        return;
+      }
+      howtoGoTo(howtoIndex + delta);
+    }
+
+    function updateHowToCarousel() {
+      const track = document.getElementById('howto-slides-track');
+      if (track) track.style.transform = `translateX(-${howtoIndex * 100}%)`;
+
+      const counter = document.getElementById('howto-step-counter');
+      if (counter) counter.textContent = `${howtoIndex + 1} / ${HOWTO_TOTAL}`;
+
+      const dots = document.getElementById('howto-dots');
+      if (dots) {
+        dots.innerHTML = Array.from({ length: HOWTO_TOTAL }, (_, i) => `
+          <button onclick="howtoGoTo(${i})" aria-label="Go to slide ${i + 1}" class="h-2 rounded-full transition-all ${i === howtoIndex ? 'w-6 bg-[#00D2FF]' : 'w-2 bg-white/25'}"></button>
+        `).join('');
+      }
+
+      const prevBtn = document.getElementById('btn-howto-prev');
+      if (prevBtn) prevBtn.classList.toggle('hidden', howtoIndex === 0);
+
+      const nextBtn = document.getElementById('btn-howto-next');
+      if (nextBtn) {
+        nextBtn.innerHTML = howtoIndex === HOWTO_TOTAL - 1
+          ? '<span>Got it</span>'
+          : '<span>Next</span><span>→</span>';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const swipeArea = document.getElementById('howto-swipe-area');
+      if (swipeArea) {
+        swipeArea.addEventListener('touchstart', (e) => {
+          howtoTouchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        swipeArea.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].screenX - howtoTouchStartX;
+          if (Math.abs(dx) > 45) {
+            if (dx < 0 && howtoIndex < HOWTO_TOTAL - 1) howtoStep(1);
+            if (dx > 0 && howtoIndex > 0) howtoStep(-1);
+          }
+        }, { passive: true });
+      }
+    });
 
     function openModal(id) {
       const el = document.getElementById(id);
