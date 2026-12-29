@@ -315,6 +315,26 @@
       opacity: 1 !important;
     }
 
+
+    /* Home Screen Language Selector */
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: #CBD5E1;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: rgba(0, 210, 255, 0.14);
+      border-color: #00D2FF;
+      color: #FFFFFF;
+      box-shadow: 0 0 16px rgba(0, 210, 255, 0.25);
+    }
+
+    .lang-btn:active {
+      transform: scale(0.96);
+    }
+
     .ring-segment {
       transition: stroke 0.3s ease, opacity 0.3s ease;
     }
@@ -444,6 +464,18 @@
       <button id="btn-resume-session" onclick="resumeGame()" class="hidden mt-7 text-xs font-semibold uppercase tracking-widest text-sky-400 hover:text-sky-300 underline underline-offset-4">
         Resume Active Session
       </button>
+
+      <!-- Language Selector (UK+US / Brazil) -->
+      <div class="mt-auto pt-8 pb-2 flex items-center justify-center gap-3 w-full">
+        <button id="lang-btn-en" onclick="setLanguage('en')" class="lang-btn active flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-wide cursor-pointer" aria-label="English">
+          <span class="text-base leading-none">🇬🇧🇺🇸</span>
+          <span>EN</span>
+        </button>
+        <button id="lang-btn-pt" onclick="setLanguage('pt')" class="lang-btn flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-wide cursor-pointer" aria-label="Português (Brasil)">
+          <span class="text-base leading-none">🇧🇷</span>
+          <span>PT-BR</span>
+        </button>
+      </div>
     </section>
 
     <!-- ========================================== -->
@@ -1464,7 +1496,7 @@
         "Were you ever hit on by a celebrity?",
         "What is the longest a single hookup or session has ever lasted for you?",
         "Have you ever had a crush on a friend's sibling?",
-        "Is there any film scene you would like to recreate in real life?",
+        "Is there any film sex scene you would like to recreate in real life?",
         "Do you prefer taking control in bed or letting your partner lead?",
         "Have you ever made out with someone just to make someone else jealous?",
         "What is a subtle gesture that instantly makes someone more attractive to you?",
@@ -1503,7 +1535,7 @@
         "Do you own any sexy underwear?",
         "How important is it that your partner is shaved/groomed downstairs?",
         "Do you enjoy giving oral sex?",
-        "Have you ever been to, or would you consider going to, a sex party?",
+        "Have you ever been to, or would you consider taking part in an orgy?",
         "Have you been or would you consider going to a sex party?",
         "How much communication is ideal during sex?",
         "Have your sexual interests become kinkier as you've grown older?",
@@ -1577,13 +1609,13 @@
       "Describe the exact moment tonight when you felt most drawn to me",
       "Let me pick a scent on you (wrist, neck, or collar) and take a slow breath",
       "Interlace your fingers with mine and squeeze once for each word of a compliment",
-      "Give me a slow hug for 30 seconds without letting go first",
+      "Give me a slow hug for 60 seconds without letting go first",
       "Write a one-sentence note on my phone that I'm only allowed to read tomorrow",
       "Trace your thumb lightly along my jawline or wrist while keeping eye contact",
       "Stare into my eyes and deliver your cheesiest compliment without laughing",
       "Re-enact the exact look you give someone across a room when you're interested",
       "Give me a painfully honest 60-second Google review of my flirting style so far",
-      "Deliver a 30-second dramatic film trailer voiceover about our connection",
+      "Deliver a 60-second dramatic film trailer voiceover about our connection",
       "Hold my hand and pitch me like a rare luxury item at a high-stakes auction",
       "Rename your contact in my phone to whatever vibe we're having tonight"
 ];
@@ -1695,6 +1727,177 @@
       "Would you rather date someone extremely hot or extremely honest?"
 ];
 
+
+    const PT_QUESTIONS = {
+      0: ["Qual foi a coisa mais espontânea que você fez esse ano?", "Qual foi o elogio mais estranho que você já recebeu?", "Qual filme ou série despertou sua sexualidade pela primeira vez?", "Qual foi a sua primeira impressão de mim?", "Você já mentiu para fugir de um encontro? Qual foi a desculpa?", "Qual foi a coisa mais constrangedora que você já pesquisou no Google?", "Qual é uma frescura/detalhe que te faz perder o interesse ao conhecer alguém?", "Qual é a sua opinião mais impopular sobre encontros/namoro?", "Qual é o seu melhor talento secreto?", "O que faz você gostar de alguém instantaneamente?", "O que é a sua maior green flag (bom sinal) para você em um primeiro encontro?", "Qual foi o primeiro encontro mais bizarro que você já teve?", "Qual é uma forma sutil de flertar que sempre funciona com você?", "Você prefere um romance que vai esquentando aos poucos ou química instantânea?", "O que é a sua coisa não-sexual preferida que te excita?", "Qual é um \"ranço\" em relacionamentos que você tem mas sabe que é totalmente injusto?", "Você prefere um carinho de manhã ou conversa até altas horas da madrugada?", "Qual foi o lugar mais inusitado em que você já beijou alguém?", "Qual música te deixa instantaneamente em clima de pegação?", "Em relação a encontros, com que detalhe você é surpreendentemente exigente?", "Qual foi o beijo mais inesquecível da sua vida?", "Qual é a maior green flag em um crush?", "Qual é a pior red flag em um crush?", "Qual é a sua maior green flag?", "Qual seria o emprego dos seus sonhos se não houvesse limites?", "Quem interpretaria você em um filme sobre a sua vida?", "Qual foi a maior bebedeira da sua vida?", "Qual você gostaria que fosse o seu maior legado?", "Qual foi o encontro mais inesperado que você já teve?", "Quem foi o seu primeiro crush?", "Quem é o seu crush de celebridade atual?", "Se você pudesse nos teletransportar para qualquer lugar agora, para onde seria?", "Se você pudesse voltar no tempo por um dia, que fase da sua vida escolheria?", "Se você pudesse jantar com alguém que já morreu, quem seria e por quê?", "Qual foi o pedido de desculpas mais inesperado que você já recebeu?", "Qual é a sua opinião mais polêmica sobre beijar?", "Qual é algum detalhe que alguém faça em um encontro que te conquista?", "Você é mais do tipo que planeja tudo ou do tipo \"vamos ver no que a noite dá\"?", "Qual foi o mal-entendido mais engraçado que você já teve com um crush?", "Qual é a sua jogada clássica para impressionar alguém?", "Você acredita em amor à primeira vista ou em tesão à primeira vista?", "Qual é uma coisa mais trivial que você acha atraente?", "Qual foi a melhor cantada que você já usou ou ouviu e que funcionou?", "Você prefere um ótimo primeiro beijo ou uma ótima primeira conversa?", "Qual é o cenário ideal para um encontro espontâneo tarde da noite?", "Qual regra de relacionamento você jurava seguir, mas acabou quebrando completamente?", "Que tipo de energia em alguém te dá vontade de chegar mais perto?", "Qual foi a mensagem mais constrangedora que você já mandou?", "Você é melhor em dar indiretas ou em perceber indiretas?", "Qual é um fetiche leve que você não sabia que tinha até pouco tempo atrás?", "Qual é o jeito mais rápido de alguém te deixar com vergonha?", "O que na intimidade fica bem melhor com um pouco de bom humor?", "Qual clichê romântico de filme você secretamente queria que acontecesse na vida real?", "Você prefere flertar com troca de olhares ou com provocações?", "Qual foi a coisa mais engraçada que já interrompeu um momento íntimo seu?", "Você costuma dar o primeiro passo ou esperar um sinal claro?", "Que look ou estilo em alguém chama sua atenção imediatamente?", "Que pequeno gesto depois de um ótimo encontro te ganha de vez?", "Você prefere uma escapada romântica de fim de semana ou uma noite bem louca?", "Qual foi a coisa mais ousada que você já fez para chamar a atenção de alguém?", "Você acha que química por mensagem costuma funcionar bem pessoalmente?", "Que som ou característica de voz você acha inesperadamente atraente?", "Qual é o seu jeito favorito de ser beijado(a) quando alguém quer te surpreender?", "Qual celebridade você SECRETAMENTE gostaria de pegar?", "Qual desafio você toparia em um primeiro encontro?", "Você prefere manter o mistério no começo ou já jogar todas as cartas na mesa?", "Que cheiro deixa alguém instantaneamente mais atraente para você?", "Você já teve um crush em alguém só por causa do senso de humor?", "Qual é o seu truque para quebrar a barreira do toque físico?", "Você prefere cozinhar juntos de madrugada ou pedir comida na cama?", "Qual mania em relacionamentos você acha estranhamente fofa?", "Qual foi o beijo mais espontâneo que você já deu?", "Você prefere alguém um pouco mais mandão(ona) ou mais gentil e paciente?", "Qual detalhe bobo você sempre repara no perfil de alguém em apps de relacionamento?", "Você já foi a um encontro que durou muito mais tempo do que o planejado?", "O que você acha que torna a química física inesquecível?", "O que te atrai mais: confiança ou um pouco de timidez?", "Que tipo de mensagem safadinha sempre faz você rir?", "Qual foi o jeito mais fofo como alguém já te chamou para sair?", "Você acha que beijar bem é natural da pessoa ou vem com a prática?", "O que define uma \"boa vibe\" inegociável nos primeiros 10 minutos de um encontro?", "Qual seria o maior motivo para você desistir de sair com alguém?", "Qual é uma pergunta ousada que você adora fazer para alguém que acabou de conhecer?", "Quanto tempo você costuma levar para saber se há química?", "Qual é um sinal sutil de que você está muito a fim de alguém?", "Qual foi o conselho de namoro mais engraçado que um amigo já te deu?", "O que na intimidade sempre te deixa à vontade?", "Você gosta de ficar zoando durante um filme ou foco total na tela?", "Qual é um programa de casal meio \"vergonha alheia\" que você ama secretamente?", "Você já se apaixonou por alguém que jurava ser \"só amigo(a)\"?", "Você já teve um crush em um amigo(a) muito próximo(a)?", "Qual é a melhor forma de alguém criar um clima sem dizer uma palavra?", "Você é mais de café na manhã seguinte ou de ficar de preguiça na cama juntos?", "Que tipo de provocação divertida te derrete em vez de te irritar?", "Você prefere um primeiro encontro inesquecível ou uma manhã seguinte inesquecível?", "O que você queria que mais pessoas soubessem sobre como flertar com você?", "Se a noite de hoje fosse o título de um filme baseado no nosso clima até agora, qual seria?", "Qual foi o PIOR segundo encontro que você já teve?", "Como você recarrega as energias: saindo com amigos ou ficando um tempo sozinho(a)?", "Qual é a sua atividade favorita para relaxar depois de um dia difícil?", "Você está juntando dinheiro para comprar sua casa própria?", "Como você se sente quando vê pessoas ficando noivas nas redes sociais?", "Você gosta de planejar um encontro?", "Você tem alguma tatuagem?", "Você se preocupa com o aumento do nível do mar?", "Quando cozinha, você segue a receita à risca ou vai mais no instinto?", "O que você pensa sobre pessoas que vivem de auxílios do governo?", "Em média, com que frequência você fica muito bêbado(a)?", "Os EUA precisam de um controle de armas mais rígido?", "Você é viciado(a) em trabalho (workaholic)?", "Você já foi demitido(a) de um emprego?", "Você acha que medicamentos controlados deveriam ser mais acessíveis?", "Você coloca gelo no vinho?", "Como você se sente em relação a grandes feriados (Natal, Ramadã, Páscoa)?", "Tatuagens te atraem?", "O que você acha de RuPaul's Drag Race?", "Você topava sair em encontros durante a pandemia de Covid?", "Quais são suas 5 comidas favoritas?", "Você acha que artistas devem ser responsabilizados por piadas que fizeram muitos anos atrás?", "Rótulos de gênero e sexualidade são importantes para você?", "Você bate palmas quando o avião pousa?", "Você vota/está regularizado(a) para votar?", "Você usa vape ou cigarro eletrônico?", "Você acha que o Trump deveria sofrer impeachment?", "Você namoraria alguém que usa vape ou cigarro eletrônico?", "Você gosta de discutir/debater?", "Você paga extra por guacamole?", "Você pratica autocuidado?", "Você já ensaiou um discurso de vencedor no espelho?", "Você gosta de ir a casamentos?", "Quando alguém pode usar calça branca?", "Você leva presente quando vai a um casamento?", "Você prefere um primeiro encontro em grupo ou só vocês dois?", "A maioria dos seus amigos são homens ou mulheres?", "Duro de Matar é um filme de Natal?", "Você costuma sorrir para crianças pequenas que passam por você?", "É mais fácil para você conversar online ou pessoalmente?", "Você gosta de abraços?", "Você prefere dividir a comida?", "Se você vê um desconhecido atraente, você puxa assunto?", "O que você acha de ficar chapado(a) em um encontro?", "Qual é a melhor parte de ir a um date (encontro)?", "As leis sobre bullying online deveriam ser mais rígidas?", "Você gosta de falar sobre política?", "Imigrantes em situação irregular deveriam ter acesso à saúde pública?", "Imigrantes deveriam ser obrigados a aprender o idioma oficial do país onde moram?", "Independentemente da sua idade, você se considera um adulto?", "Como você descreveria o seu corpo?", "Você às vezes ignora as pessoas?", "Você já viu fantasmas, espíritos, alienígenas ou algo paranormal?", "Você já deu de presente algo que ganhou e não gostou?", "Você é mais inteligente do que todo mundo com quem já saiu?", "Te incomoda quando as pessoas se atrasam?", "Você acha que o governo tem o direito de regular a posse e o uso de armas?", "Qual é o jeito mais rápido de alguém te tirar do sério?", "Você já seguiu um estranho por um instante só porque achou a pessoa atraente?", "Com que roupa você costuma dormir?"],
+      1: ["O que as pessoas costumam interpretar errado sobre você?", "Quando você sente que está sendo mais verdadeiro(a) e sem filtros?", "Qual é um medo que você conseguiu superar em grande parte, e como fez isso?", "Quando foi a última vez que você chorou e o que causou isso?", "Qual é um limite que você aprendeu a estabelecer nos seus relacionamentos?", "Qual é um elogio que você está morrendo de vontade de ouvir ultimamente?", "Qual foi a lição mais difícil que um relacionamento passado te ensinou?", "Você acha que está emocionalmente disponível atualmente? Por quê?", "O que você ainda tem dificuldade de perdoar em si mesmo(a)?", "Quando você se sente inseguro(a), do que mais precisa das pessoas ao seu redor?", "Você já ficou em uma situação por mais tempo do que deveria só porque parecia confortável?", "Qual é a sua maior insegurança quando o assunto é intimidade?", "Quando foi a última vez que você se sentiu verdadeiramente desejado(a), e o que te fez sentir assim?", "Qual é um segredo que você nunca contou a ninguém aqui?", "O que te faz sentir mais vulnerável com outra pessoa?", "Você já lutou contra a ansiedade? Como você lida com ela?", "Qual parte da sua personalidade você mais esconde quando conhece gente nova?", "Quando foi a última vez que você mudou de ideia sobre algo que jurava ser verdade?", "Qual lembrança de infância ainda molda quem você é hoje?", "Que tipo de silêncio te deixa mais desconfortável?", "O que você gostaria que o seu \"eu\" mais jovem tivesse sabido antes?", "Quando você se sente mais valorizado(a) pelas pessoas mais próximas?", "Qual hábito você mantém mesmo sabendo que ele te atrapalha?", "Como você costuma reagir quando alguém te decepciona?", "Qual verdade sobre si mesmo(a) você levou anos para aceitar?", "O que significa segurança emocional para você em um relacionamento?", "Quando foi a última vez que você sentiu um orgulho genuíno de quem você é?", "O que você tem medo de pedir, mesmo para pessoas em quem confia?", "Existe um pedido de desculpas que você nunca recebeu, mas ainda queria ter recebido?", "Qual erro que você cometeu acabou te ensinando a maior lição?", "Quando você está sobrecarregado(a), você se aproxima das pessoas ou se afasta?", "Qual qualidade nos outros te deixa instantaneamente à vontade?", "O que você finge que não se importa, mesmo se importando?", "Qual foi a coisa mais corajosa que você já fez emocionalmente?", "Que tipo de carinho te cativa mais?", "Qual crença sobre si mesmo(a) você está tentando ativamente desaprender?", "Quando foi a última vez que você se sentiu verdadeiramente compreendido(a) sem precisar se explicar?", "Qual é uma coisa pela qual você nunca se desculpou mas ainda pensa sobre?", "Como você sabe quando está começando a confiar em alguém?", "Qual sonho você abandonou e como se sente sobre isso hoje?", "O que desperta o seu ciúme e o que isso costuma indicar?", "Qual conversa você sabe que precisa ter, mas continua adiando?", "Quando você se sente mais sozinho(a), mesmo rodeado(a) de pessoas?", "O que seus pais te ensinaram sobre emoções?", "Como você se conforta quando ninguém mais sabe que você está sofrendo?", "Qual elogio você tem dificuldade de acreditar quando alguém faz?", "O que faz você se sentir respeitado(a) em uma amizade ou relacionamento próximo?", "Qual padrão nas suas amizades ou relacionamentos você está tentando quebrar?", "Quando você percebeu que tinha superado uma antiga versão de si mesmo(a)?", "Sobre o que você gostaria que as pessoas te perguntassem com mais frequência?", "Como você lida com conflitos quando alguém que você gosta está chateado com você?", "Qual medo sobre o futuro você raramente diz em voz alta?", "Qual é a sensação de ser verdadeiramente visto(a) por outra pessoa?", "Qual pequeno gesto de alguém você ainda lembra anos depois?", "Quando foi a última vez que você decepcionou alguém e como lidou com isso?", "Quando foi a última vez que alguém realmente te decepcionou?", "Qual parte da sua vida parece mais desequilibrada agora?", "O que você precisa ouvir agora para se sentir bem?", "Como você diferencia intuição de medo?", "Com qual parte do seu passado você finalmente fez as pazes?", "Quando você sente mais pressão para parecer forte?", "O que você aprendeu sobre as suas próprias necessidades este ano?", "Que tipo de pessoa desperta o seu lado mais doce?", "Qual arrependimento você carrega que às vezes ainda pesa?", "Como você reage quando alguém te oferece gentileza incondicional?", "Qual limite que outra pessoa colocou com você que te ensinou algo?", "Quando foi a última vez que você se sentiu completamente sem chão?", "O que você ama em si mesmo(a) que levou tempo para apreciar?", "O que você faz quando sente que você não é suficiente?", "Qual lembrança você queria reviver só para sentir aquilo de novo?", "Como uma decepção amorosa mudou a forma como você se abre para as pessoas?", "Pelo que você ainda está de luto emocional, mesmo que outros já tenham seguido em frente?", "Quando você se sente mais conectado(a) com o seu corpo e seus sentimentos?", "Qual promessa você fez a si mesmo(a) e tem orgulho de manter?", "Quais são os relacionamentos mais difíceis na sua família hoje?", "Pelo que você se julga mais duramente do que julga os outros?", "Como você sabe quando é hora de se afastar de alguém ou de algo?", "Qual pergunta você tem medo de saber a resposta?", "Quando foi a última vez que você se surpreendeu com a própria resiliência?", "O que perdão significa para você quando alguém nunca pede desculpas?", "Como você se sente em relação ao seu corpo e como isso mudou com o tempo?", "Como você protege a sua paz sem se fechar para as pessoas?", "O que você nunca contou para a sua família sobre como se sente?", "Quando você se sente mais merecedor(a) de amor?", "Qual lição você precisa aprender mais de uma vez?", "Como você se sente quando alguém vê você chorar?", "Do que você está se desfazendo atualmente?", "Que tipo de sinceridade é mais difícil para você ouvir?", "Quando foi a última vez que você sentiu um profundo senso de pertencimento?", "Qual lado seu você mostra apenas para uma ou duas pessoas?", "Como você quer que as pessoas que você ama se lembrem em relação a você?", "Qual verdade você tem evitado porque ela exige mudança?", "Quando você se sente mais em paz com o momento em que está na vida?", "O que você queria conseguir perdoar em outra pessoa?", "Como você reage quando alguém desafia a forma como você se enxerga?", "Qual você acha que é o seu maior ponto cego emocional?", "Quando foi a última vez que você escolheu a si mesmo(a) em vez de agradar os outros?", "O que você ainda espera que alguém compreenda sobre você?", "Como a dor te deixou mais gentil ou mais duro(a)?", "Se você pudesse ser totalmente honesto(a) sem consequências, o que diria e para quem?", "Você ficaria com alguém que ama muito se seus amigos e família mais próximos não suportassem a pessoa?", "Você se mudaria para o outro lado do mundo pela carreira dos sonhos de alguém se tivesse que recomeçar a sua do zero?", "Se um parceiro pedisse para você cortar contato com um amigo próximo por ciúmes, o que você faria?", "Quando você está sofrendo, você quer que alguém resolva o problema ou apenas fique ali com você?", "Você emprestaria uma grande quantia para um amigo próximo sabendo que isso pode acabar com a amizade?", "Se um amigo fofoca dos outros para você, você assume que ele fofoca de você também? Ainda confia?", "O que dói mais: ser excluído(a) de propósito de um rolê ou perceber que esqueceram de te chamar?", "Você acredita que as pessoas mudam de verdade com o tempo ou apenas ficam mais parecidas com quem já são?", "O que mais influencia seu comportamento: razão e observação ou tradição e fé?", "Você estaria aberto(a) a namorar alguém que faz drag?", "Sua família te apoiou quando você se assumiu?", "Sarcasmo combina com relacionamento amoroso?", "Você se incomoda com pessoas hétero em bares LGBTQ+?", "Com que frequência você diz aos seus amigos que os ama?", "O que você faria se descobrisse uma gravidez indesejada?", "Você já deu ghosting em alguém (sumiu sem dar explicação)?", "Você namoraria alguém que não votaria em uma mulher?", "Você considera traição ficar com alguém do sexo oposto?", "Você sente mais atração por um gênero do que por outro?", "Você se considera um(a) ativista?", "Você namoraria alguém que não acredita em vacinas?", "Sua família entende sua identidade de gênero e sexualidade?", "A situação de pessoas LGBTQ+ em situação de rua é uma pauta importante para você?", "Como você se sente falando sobre política com a sua família?", "É racista dizer que você geralmente se sente atraído(a) por uma etnia específica?", "Você namoraria alguém que não exerce o direito ao voto?", "As pessoas deveriam ser penalizadas por não votar?", "Você consegue separar o mau comportamento de um artista da obra dele?", "O que é mais atraente em um parceiro(a)?", "Você acha que as redes sociais contribuem para as Fake News?", "Você acha que as empresas deveriam oferecer licença menstrual remunerada?", "O que você pensa sobre passaportes de gênero neutro?", "Com que frequência você fala com seus pais?", "Você estaria aberto(a) a um relacionamento à distância?", "O que você pensa sobre conta conjunta em um relacionamento longo?", "Como você se sentiria se seu parceiro(a) ganhasse mais dinheiro que você?", "É importante para você que seu parceiro(a) siga a mesma religião?", "Você se preocupa com as mudanças climáticas?", "Você prefere que a pessoa com quem você está saindo compartilhe sua visão política?", "Você namoraria alguém muito endividado(a) financeiramente?", "É errado cultivar ou fabricar drogas ilegais?", "Parceiros devem saber a senha um do outro?", "O que você faria se seu date flertasse com outra pessoa na sua frente?", "Você acha que cantada na rua/assovio é uma forma de assédio?", "Você tem fé na humanidade?", "O que você pensa sobre terapia?", "Qual é a melhor forma de se conectar com alguém em quem você tem interesse?", "Você acredita que a maioria das brigas acontece porque as pessoas não são lógicas?", "Você teria um relacionamento sério com alguém que fuma maconha regularmente?", "Você namoraria alguém que não apoia o movimento Vidas Negras Importam (BLM)?", "Você namoraria alguém que não apoia o movimento #MeToo?", "Você acha importante desafiar os papéis tradicionais de gênero nos encontros?", "Você ficaria chateado(a) se seu parceiro(a) sentasse no colo de outra pessoa?", "Você consideraria namorar alguém assexual (sem interesse em sexo/atração sexual)?", "Você acha que as forças armadas deveriam proibir pessoas trans de servir?", "O quanto os seus valores mudaram desde os 16 anos?", "Banheiros deveriam ser de gênero neutro?", "Você acha que \"mansplaining\" existe?", "Você se considera feminista?", "Deveríamos lutar para acabar com a desigualdade salarial de gênero?", "Você está aberto(a) a um relacionamento casual (mais que ficada, menos que namoro)?", "O aborto deveria ser legal?", "O governo deveria poder usar tortura/interrogatório extremo contra possíveis terroristas?", "O governo deveria obrigar crianças a serem vacinadas contra doenças evitáveis?", "O que você pensa sobre leis que impedem pessoas trans de usar o banheiro do seu gênero?", "Você consegue pensar em alguém que realmente odeia, não apenas desgosta?", "Você consegue pensar em alguém que te odeia ou desgosta muito de você?", "Se seu parceiro(a) puxasse um grama de cocaína e um espelho, como você reagiria?", "Estar bêbado(a) ou sob efeito de algo justifica fazer besteira?", "É possível alguém ser \"bonzinho (a) demais\"?", "Você tem problema com piadas racistas?", "Espiritualidade e religião são a mesma coisa?", "O quanto é importante que seu parceiro(a) cuide do corpo (malhar, manter a forma)?", "Você diria que suas ações são guiadas mais pela razão ou pelo coração?", "Você namoraria alguém inteligente, mas que não conquistou nada na vida?", "Se alguém cancelasse em cima da hora dizendo que está só cansado(a), você remarcaria?", "Você consideraria um relacionamento sério com um ator/atriz pornô?", "Você namoraria alguém que é ou já foi profissional do sexo?", "Para quem você mais contaria um segredo polêmico?", "Você teve uma criação conturbada/disfuncional?", "Você já foi preso(a)?", "Em uma escala de 1 a 8 (1 = exclusivamente hétero, 8 = exclusivamente gay), onde você se coloca?", "O satanismo é aceitável?", "Lidar cara a cara com alguém com gagueira ou tique nervoso te deixaria desconfortável?", "Seria aceitável terminar com alguém por e-mail ou mensagem?", "Se alguém fosse tudo o que você procura, exceto pelo tipo físico, você daria uma chance?", "Você acredita em alguma força espiritual ou cósmica fora das religiões tradicionais?", "Você sofreu muito bullying na escola?", "Você ainda tem algum sentimento — romântico ou sexual — por algum ex?", "Qualquer coisa pode virar piada?", "Qual a importância de religião/Deus na sua vida?"],
+      2: ["Você já traiu um(a) parceiro(a)?", "Você já teve um crush no namorado (a) ou ex de um amigo ou amiga?", "Qual foi a atitude mais ousada que você já tomou para flertar com alguém?", "Qual é um segredo que você escondeu dos seus pais e eles ainda não sabem?", "O quanto você acha que eu beijo bem?", "Qual foi o lugar mais louco em que você já ficou com alguém?", "Você já foi flagrado(a) fazendo algo que não deveria?", "Qual é um fetiche/estímulo que as pessoas costumam se surpreender ao saber que você tem?", "Você já mandou uma mensagem ou foto picante para a pessoa errada?", "Qual foi o menor tempo que você levou para transar com alguém depois de conhecer?", "Você confiaria em si mesmo em um quarto escuro comigo por 10 minutos?", "Qual foi a noite mais louca da sua vida que você mal lembra — ou queria esquecer?", "Você já esteve em um triângulo amoroso ou teve um caso secreto?", "O que você definitivamente quer tentar na cama e ainda não tentou?", "Qual é o maior número de pessoas com quem você já transou ao mesmo tempo?", "O que é muito popular no sexo, mas você não curte tanto assim?", "Você acha que o tipo de pornô que alguém gosta diz muito sobre a pessoa?", "Qual é o melhor vídeo pornô que você já viu?", "Quem é o seu ator/atriz pornô favorito(a)?", "Qual é o seu tipo favorito de pornô?", "Diga seus 3 maiores fetiches", "O que é totalmente proibido/\"não rola\" na cama?", "Qual é a sua posição sexual favorita?", "Você é mais dominante, submisso(a) ou versátil?", "Você já pagou por sexo?", "Qual foi a sua MELHOR experiência sexual?", "Qual foi a sua PIOR experiência sexual?", "Como foi a sua PRIMEIRA experiência sexual?", "Tamanho importa?", "Qual foi o encontro sexual mais constrangedor da sua vida?", "Você já transou em público?", "Qual é uma fantasia sexual que você nunca contou a um(a) parceiro(a)?", "Você já fingiu um orgasmo? Por quê?", "Qual foi o maior tempo que você já ficou sem transar?", "Qual foi o maior tempo que você já ficou sem se masturbar?", "Você prefere sexo de manhã, rapidinha à tarde ou sessão madrugada adentro?", "Qual é a sua parte favorita das preliminares?", "Você já usou brinquedos sexuais com alguém, ou tem algum que gostaria de testar?", "Qual é a coisa não-sexual mais sexy que alguém pode fazer para te excitar?", "Você já teve uma ficada de uma noite que virou relacionamento sério?", "Qual é o maior broxante sexual em uma primeira ficada?", "Você gosta de falar sacanagem na cama? O que funciona com você?", "Você já ficou com alguém e esqueceu o nome da pessoa na manhã seguinte?", "Qual é o jeito mais rápido de alguém te fazer perder o interesse em um encontro?", "Você já assistiu pornô junto com um(a) parceiro(a)?", "Qual é a sua parte do corpo favorita para ser beijada ou tocada?", "Você já teve uma amizade colorida (amigos com benefícios)?", "O quão importante é a química sexual comparada à conexão emocional para você?", "Qual foi o encontro sexual mais espontâneo que você já teve?", "Você prefere luz acesa, apagada ou meia-luz durante o sexo?", "Qual fantasia/roleplay você mais gostaria de experimentar?", "Você já namorou alguém só porque o sexo era incrível?", "Qual é a sua tática para iniciar o sexo com um(a) parceiro(a)?", "Alguém já entrou no quarto enquanto você estava transando?", "Quantos encontros você costuma esperar antes de dormir com alguém novo?", "Qual limite sexual você costumava ter, mas hoje mudou de ideia?", "Você curte vendas, algemas ou um bondage leve?", "Você já mandou ou recebeu nudes no trabalho?", "Você já se masturbou no trabalho?", "Você já transou com um(a) colega de trabalho?", "Qual é o maior engano que as pessoas têm sobre como você é na cama?", "Você já transou no primeiro encontro e se arrependeu na hora?", "Que tipo de música, se alguma, você gosta de ouvir durante o sexo?", "Você já nadou pelado(a) ou ficou com alguém na água?", "O que alguém fez na cama que te enlouqueceu?", "Qual é o seu jeito favorito de ser seduzido(a) depois de um dia longo?", "Você já teve um crush em alguém totalmente proibido?", "Você prefere sexo lento e sensual ou mais intenso e apaixonado?", "Qual foi o lugar mais arriscado de onde você já mandou mensagem picante?", "Você já usou comida durante o sexo?", "Qual habilidade sexual você genuinamente tem orgulho de ter?", "Você já terminou com alguém por incompatibilidade sexual?", "Sua opinião sincera sobre sexo no chuveiro: bom ou superestimado?", "Você já filmou ou tirou fotos íntimas com alguém?", "Qual foi o elogio mais memorável que você recebeu depois do sexo?", "Você gosta de carinho e conchinha logo depois do sexo ou prefere espaço?", "Você já teve um romance ou ficada secreta no trabalho?", "Que roupa ou lingerie te deixa louco(a) em um(a) parceiro(a)?", "O que você acha de edging (segurar o orgasmo)?", "Qual foi a coisa mais ousada que você já sussurrou no ouvido de alguém?", "Você prefere sexo alucinante uma vez por mês ou sexo ok todo dia?", "O que você queria que mais pessoas soubessem sobre como te dar prazer na cama?", "Você já fantasiou com outra pessoa enquanto estava transando?", "Qual foi a maior diferença de idade que você já teve com um(a) parceiro(a) sexual?", "Estar em uma situação potencialmente arriscada te excita?", "Qual é o seu limite para demonstrações de afeto em público?", "Qual foi a fantasia sexual mais louca ou estranha que você já teve?", "Qual característica física te broxa completamente, mesmo em segredo?", "Qual característica física é um gatilho imediato de tesão para você?", "O sexo precisa de penetração para ser totalmente satisfatório?", "Você já ficou com alguém famoso?", "Você já levou uma cantada de uma celebridade?", "Qual foi a sessão de sexo mais longa que você já teve?", "Você já teve um crush no irmão/irmã de um(a) amigo(a)?", "Existe alguma cena de sexo em filme que você gostaria de recriar na vida real?", "Você prefere assumir o controle na cama ou deixar a outra pessoa liderar?", "Você já beijou alguém só para fazer outra pessoa sentir ciúme?", "Qual gesto sutil deixa alguém instantaneamente mais atraente para você?", "Você já teve um amor de férias em que ainda pensa?", "Qual foi o desafio mais ousado que você já aceitou em um jogo?", "Você gosta de provocar e criar tensão o dia todo antes de chegar lá?", "Você já acordou do lado de alguém e percebeu que não sabia o sobrenome?", "Você já testou algum produto sexual com maconha (lubrificante, camisinha etc.)?", "Amigos podem começar a transar casualmente sem afetar a amizade?", "Piercing na língua te excita?", "Você namoraria um(a) stripper?", "Você namoraria alguém com a mesma posição/preferência sexual que você?", "Você gosta de usar brinquedos sexuais com um(a) parceiro(a)?", "Você sempre pratica sexo seguro?", "Você gosta mais das preliminares ou do sexo em si?", "Você prefere ser a conchinha maior ou a menor?", "Preliminares são necessárias para um bom sexo?", "Você prefere ser amarrado(a), amarrar ou evitar bondage?", "Se sonhasse que estava transando com um amigo próximo, você contaria?", "Você curte fetiches/fantasias?", "Você já fantasiou em ficar com um(a) colega de trabalho?", "O que você acha da expressão \"fazer amor\" para falar de sexo?", "O que você acha da ideia de transar com alguém fantasiado?", "O que é melhor: sexo sem dormir junto ou dormir junto sem sexo?", "Você costuma mandar nudes?", "O que você acha de usar vendas nos olhos na cama?", "Você sente atração por pés (podolatria)?", "Sexo em público te excita?", "O quão importante é ajudar seu parceiro(a) a ter um orgasmo?", "Você consideraria gravar uma sex tape com seu parceiro(a)?", "Você consideraria entrar em um trisal?", "Receber uma massagem de alguém muito atraente te deixaria excitado(a)?", "O quão experiente no sexo você se considera?", "No pornô, você prefere pesado ou leve?", "Com que frequência você se masturba?", "Você tem roupa íntima sexy?", "O quão importante é que o(a) parceiro(a) seja depilado(a)?", "Você gosta de fazer sexo oral?", "Você já foi, ou consideraria participar de uma suruba?", "Você já foi, ou consideraria ir, a uma festa de swing?", "Qual é a quantidade ideal de comunicação durante o sexo?", "Seus interesses sexuais ficaram mais atrevidos com o passar dos anos?", "Você namoraria alguém muito mais atrevido que você?", "Você faria um ménage à trois (sexo a três)?", "Você fica melhor vestido(a) ou pelado(a)?", "Você gosta de sexo sem compromisso/sentimento?", "Se seu parceiro(a) não gostasse e se recusasse a fazer sexo oral em você, ficaria muito decepcionado(a)?", "Você é circuncidado?", "O que você acha de cunete (beijo grego) — tanto fazer quanto receber?", "Orgasmo é claramente a parte mais importante do sexo. Concorda ou discorda?", "Você acha pelos no corpo atraentes?", "Beijar na chuva te excita ou é broxante?", "Você é aberto(a) a fetiches?", "Como você se sentiria ao ouvir outra pessoa transando sem querer?", "Você gostaria de sentir um pouco de dor durante o sexo?", "Você acha que dá para saber como alguém é na cama pelo jeito que dança?", "Você gosta de ficar pelado(a)?"]
+    };
+
+    const PT_CHALLENGES = ["Sussurre no meu ouvido qual é o meu melhor atributo físico durante 1 minuto", "Conte uma história constrangedora de 1 minuto sobre você", "Mantenha contato visual comigo enquanto diz o que mais gosta em mim", "Me deixa escolher um contato no seu celular para você mandar uma figurinha ou emoji misterioso", "Descreva sua vida amorosa usando apenas títulos de filmes durante 1 minuto", "Mostre a sua foto favorita de si mesmo(a)", "Escolha e mostre um nude ou foto picante que você já recebeu no passado", "Diga uma qualidade de um amigo próximo que você secretamente queria ter", "Mande um áudio agora para um amigo dizendo por que você gosta dele", "Descreva como seria a nossa conexão como a sinopse de um filme em 30 segundos", "Admita uma coisa que nunca contou ao seu melhor amigo para não magoá-lo", "Vá até sua conversa mais antiga e leia as últimas três mensagens em voz alta", "Diga em qual amigo você confiaria um segredo às 3 da manhã e por quê", "Ligue ou mande mensagem para um amigo agora perguntando qual é a sua mania mais marcante", "Escolha uma música que resuma nossa dinâmica e toque os primeiros 30 segundos", "Compartilhe uma regra não dita que você tem para as pessoas do seu círculo íntimo", "Mostre a última mensagem que você mandou em um app de namoro ou para um crush", "Descreva seu primeiro encontro ideal do começo ao fim em menos de 60 segundos", "Faça uma avaliação honesta de 60 segundos do seu próprio perfil", "Leia em voz alta a cantada/abertura mais ousada que você já enviou ou recebeu", "Mostre a foto na sua galeria que melhor representa sua energia na hora de flertar", "Segure minha mão por 60 segundos e diga o que te faz sentir seguro(a) com alguém", "Me dê um discurso motivacional de 60 segundos como se eu fosse seu namorado tendo um dia péssimo", "Sussurre no meu ouvido, durante 60 segundos, uma fantasia que você nunca realizou", "Passe as pontas dos dedos no seu ponto favorito do meu pescoço, ombro ou mão", "Me faça o elogio mais ousado que você faria se não houvesse limite", "Escolha uma música da sua playlist que cria clima para intimidade e toque 30 segundos", "Olhe nos meus olhos e diga o que mais te atrai na autoconfiança de alguém", "Beije minha mão, bochecha ou pescoço bem devagar... escolha onde e por quanto tempo", "Mostre a última nota que você escreveu para si mesmo(a) no bloco de notas do celular", "Descreva sua personalidade em 3 palavras sinceras e me deixa escolher uma quarta palavra", "Faça uma massagem nos meus ombros por 60 segundos", "Você tem 60 segundos para tentar me dar arrepios", "Me faça um cafuné por 60 segundos", "Sustente meu olhar em silêncio por 60 segundos sem desviar", "Encoste sua testa na minha por 30 segundos e respire em sincronia", "Mostre uma foto de uma viagem ou momento que mudou você", "Me diga em um minuto o que mais te chamou a atenção em mim pela primeira vez", "Deixa eu ouvir a última música que você escutou quando precisava de conforto", "Trace lentamente as linhas da palma da minha mão por 60 segundos", "Compartilhe um áudio salvo ou mensagem de voz que significa muito para você", "Sussurre algo que você queria me dizer hoje à noite, mas segurou", "Sente perto o suficiente para nossos ombros se tocarem e fique em silêncio por um minuto", "Mostre a última foto que você tirou e nunca postou em lugar nenhum", "Faça uma massagem lenta e relaxante nas minhas mãos por 60 segundos", "Escolha uma foto minha (ou tire uma agora) e diga o que você repara nela", "Toque 30 segundos de uma música que você gostaria de ouvir dançando coladinho comigo", "Leia em voz alta uma mensagem curta que você guardou porque significou muito", "Descreva o momento exato de hoje à noite em que você se sentiu mais atraído(a) por mim", "Me deixa sentir seu perfume (pulso, pescoço ou gola) e respire fundo", "Entrelace seus dedos nos meus e aperte uma vez a cada elogio", "Me dê um abraço demorado de 1 minuto sem soltar primeiro", "Escreva uma nota de uma frase no meu celular que eu só posso ler amanhã", "Passe o polegar de leve pelo meu queixo ou pulso mantendo contato visual", "Olhe nos meus olhos e diga sua cantada mais brega sem rir", "Encene exatamente o olhar que você dá para alguém quando está a fim da pessoa", "Faça uma avaliação do Google dolorosamente sincera de 60 segundos sobre o meu jeito de flertar", "Faça uma narração dramática de 60 segundos como trailer de filme sobre a nossa conexão", "Segure minha mão e me apresente como um item de luxo raro em um leilão", "Renomeie seu contato no meu celular para a vibe que estamos tendo hoje à noite"];
+    const PT_DILEMMAS = ["Saber todos os segredos que seus amigos escondem de você ou nunca mais ouvir uma mentira?", "Deixar um(a) ex ler seu diário inteiro ou me deixar ler suas últimas 20 mensagens?", "O que é pior: ser desejado(a) por quem você não ama ou amar profundamente quem mal te nota?", "Reviver seu pior coração partido uma vez ou esquecer sua melhor lembrança romântica para sempre?", "Sempre ter que dizer o que realmente pensa ou nunca poder confessar um crush?", "Quem você prefere namorar: alguém super espontâneo e instável ou totalmente previsível e seguro?", "De que você abriria mão mais fácil por um ano: intimidade física ou conversas profundas?", "Química incrível com zero compatibilidade ou compatibilidade perfeita com zero faísca?", "Continuar amigo de todos os ex para sempre ou desaparecer da memória deles?", "O que é pior: queimar um livro ou queimar uma bandeira?", "Estar com alguém que te desafia o tempo todo ou alguém que te traz uma paz sem esforço?", "Contar uma verdade dolorosa que pode acabar com a relação ou manter uma mentira leve que a preserva?", "O que dói mais: levar ghosting depois de meses juntos ou ser mantido(a) por conveniência?", "Um parceiro fiel mas fechado emocionalmente ou carinhoso mas facilmente distraído?", "Em um relacionamento, é melhor dividir todas as senhas ou manter total privacidade pessoal?", "O que é mais difícil reconstruir depois de um erro: confiança quebrada ou atração perdida?", "Namorar alguém cujos objetivos de vida chocam com os seus ou cujos hábitos diários te tiram do sério?", "Se soubesse que um namoro acabaria em 3 anos, você entraria mesmo assim pelas memórias?", "Escolher um parceiro que sempre concorda para manter a paz ou que discute cada ponto calorosamente?", "Alguém que lembra de cada detalhe seu ou alguém que te surpreende com grandes gestos?", "É melhor namorar seu oposto para crescer ou seu espelho para se sentir compreendido?", "Você prefere um parceiro brutalmente sincero sobre seus defeitos ou que te apoie sempre mesmo errado?", "O que é mais difícil aceitar: um passado bagunçado já superado ou um futuro incerto?", "Um amor que nasce de amizade aos poucos ou uma faísca instantânea avassaladora?", "Em um parceiro: irresponsabilidade financeira ou indisponibilidade emocional?", "É melhor dizer \"eu te amo\" cedo demais e ficar estranho ou esperar ter 100% de certeza?", "Saber de todas as pessoas que seu parceiro já amou ou não saber nada do passado dele?", "O que é mais difícil perdoar: esquecer uma data marcante sua ou contar um segredo seu?", "Se você pudesse ver a data de validade de um relacionamento antes de começar, olharia?", "O que importa mais num primeiro encontro: conversa fluindo ou química inegável?", "Ter 3 amigos para a vida toda ou um círculo gigante de vinte conhecidos divertidos?", "Dizer ao seu melhor amigo que o parceiro dele não presta e arriscar a amizade ou ficar quieto?", "O que é pior: quem sempre cancela em cima da hora ou quem só liga quando precisa de algo?", "Amigos que te empurram para melhorar ou amigos que te aceitam exatamente como você é?", "Manter um amigo de infância com quem você não se conecta mais, só por lealdade, ou deixar a amizade esfriar?", "Ser o amigo para quem todos pedem conselho ou o que sempre traz a diversão?", "Se ouvisse alguém falando mal de um amigo, defenderia na hora ou contaria em particular?", "O que é mais difícil: pedir desculpas primeiro tendo parte de razão ou aceitar desculpas pela metade?", "Você contaria a um amigo se ele fosse o lado tóxico da relação, mesmo correndo risco de ele ficar bravo?", "Um amigo brutalmente honesto na sua cara ou um que sempre fica do seu lado?", "Um grupo de amigos super diferente entre si ou um que pensa exatamente igual a você?", "Maior traição de um amigo: ficar com seu ex sem perguntar ou levar crédito por uma ideia sua?", "Organizar todo rolê para controlar a vibe ou ser sempre o convidado que pode ir embora quando quiser?", "Pior: se afastar de um melhor amigo aos poucos ou ter uma briga explosiva que acaba tudo de uma vez?", "Assumir a culpa para proteger um amigo de algo leve ou deixar ele enfrentar para aprender?", "O que revela mais sobre alguém: como trata estranhos ou como fala de quem não está presente?", "Você escolheria garantir o sucesso de um amigo se o custo fosse nunca mais falar com ele?", "Ser conhecido como a pessoa mais confiável da sala ou a mais inspiradora?", "Se um amigo te constrangesse em público como piada, levaria na esportiva ou falaria na hora?", "Escolher entre nunca mais se sentir sozinho ou nunca mais se sentir incompreendido?", "O que é mais difícil viver sem: liberdade pessoal ou segurança profunda?", "Conquistar um objetivo que ninguém fica sabendo ou ser elogiado por algo que não mereceu totalmente?", "Quando entram em conflito, é mais importante ter razão ou ser gentil?", "Se pudesse apagar um arrependimento do passado, apagaria mesmo perdendo a lição?", "Viver uma vida curta e extraordinária cheia de riscos ou longa e tranquila com poucos arrependimentos?", "Pior: desperdiçar potencial por medo ou correr atrás de um sonho que machuca quem você ama?", "Se achasse uma carteira com 5 mil reais e documento, devolveria intacta?", "Lealdade à família é incondicional ou precisa ser conquistada como qualquer outra relação?", "Saber a data exata da sua morte ou a causa exata das sua morte?", "O que importa mais ao julgar uma ação: a intenção ou o resultado real?", "Liberdade financeira total sem tempo livre ou vida modesta com controle total da sua agenda?", "É melhor ser temido pelos seus limites ou amado pela sua generosidade?", "Ser lembrado como brilhante ou como profundamente gentil?", "Se pudesse ler mentes por um dia, usaria com estranhos, amigos ou com quem você ama?", "Mais difícil admitir: que errou sobre alguém ou que errou sobre si mesmo?", "Tudo acontece por uma razão ou nós criamos sentido no meio do caos?", "Abrir mão das redes sociais e smartphones para sempre em troca de mais presença real?", "Maior sinal de maturidade: controlar a raiva ou se afastar do que não merece sua energia?", "Se um familiar defendesse algo horrível no jantar, você debateria ou deixaria passar?", "Ser a pessoa mais inteligente de um lugar ou a que faz as melhores perguntas?", "Privacidade é um direito fundamental mesmo sem nada a esconder, ou transparência vem primeiro?", "O que dá mais medo: nunca achar seu propósito ou achar tarde demais?", "Aceitar o emprego dos sonhos numa empresa com cuja ética você discorda?", "Perdoar quem nunca pediu desculpas pela sua própria paz ou esperar responsabilização real?", "O que define mais alguém: a maior conquista dela ou como ela lida com o pior fracasso?", "10 anos de felicidade sem esforço ou 20 anos de luta e crescimento com propósito?", "Doar uma fortuna anonimamente ou construir um legado público?", "Mais difícil resistir: vontade de se encaixar ou vontade de se destacar?", "Um mundo que lembre seu nome ou poucas pessoas cujas vidas você transformou em silêncio?", "Viver por uma regra eterna: nunca mentir para os outros ou nunca mentir para si mesmo?", "Qual superpoder prefere: voar ou ficar invisível?", "Passar as festas com a família ou viajar para outro lugar?", "Seu par recebe proposta dos sonhos no exterior por 3 anos: mudar tudo ou tentar à distância?", "Mais complicado: dividir a cama ou dividir o histórico na cama?", "O cachorro da sua família adoece e a conta do veterinário é 10 mil reais: o que você faz?", "Se alguém que você ama fosse proibido de entrar no seu país, o que você faria?", "Se tivesse uma fantasia sexual que sabe que desagrada seu par, falaria mesmo assim ou guardaria para si?", "Pior: ser sonhador demais ou cínico demais?", "Emprego dos sonhos ou alma gêmea para o resto da vida?", "Mais importante: desenvolver a si mesmo ou desenvolver amizades?", "Encontrar alguém que vire sua vida de cabeça para baixo ou que a deixe mais tranquila?", "Se seu par não suportasse um melhor amigo e mandasse escolher, quem você escolheria?", "Se o namorado atraente de um amigo quisesse ficar com você sem seu amigo nunca saber, você iria?", "Ser onipotente (todo-poderoso) ou onisciente (saber de tudo)?", "Namorar alguém muito sarado mas obcecado com imagem corporal ou mais desencanado e fora de forma?", "É mais fácil amar ou odiar?", "Prefere alguém mais alto ou mais baixo que você?", "Ser responsável por cozinhar pra sempre ou limpar pra sempre?", "Você está dirigindo e atropela um animal gravemente ferido: sacrifica para acabar com o sofrimento ou segue?", "Paz na Terra ou muito dinheiro?", "Sucesso financeiro ou permanecer fiel aos seus princípios?", "Alguém extremamente calmo ou extremamente agitado?", "Saber tudo sobre seu parceiro ou ser surpreendido com frequência?", "Namorar alguém extremamente gato ou extremamente honesto?"];
+
+    const I18N = {
+      en: {
+        homeNav: 'Home',
+        howtoBtn: 'How to play?',
+        heroTagline: 'in-person game to explore connections',
+        playNow: 'PLAY NOW',
+        resumeSession: 'Resume Active Session',
+        playersSub: '2 to 10 players',
+        playersTitle: 'Pick a character for each player',
+        namePlaceholder: 'Name / initials',
+        selectedPlayers: 'Selected players',
+        nextBtn: 'NEXT',
+        heatSub: 'Question pools',
+        heatTitle: 'Choose your heat',
+        heatDesc: 'Pick one, two, or all three—you can change this anytime.',
+        selectAll: 'Select all',
+        deselectAll: 'Deselect all',
+        startGame: 'START GAME',
+        getQuestion: 'GET A QUESTION',
+        asks: 'Asks',
+        answers: 'Answers',
+        answered: 'Answered',
+        deflected: 'Deflected',
+        skip: 'Skip',
+        reset: 'Reset',
+        ringFull: 'Ring full — pick your fate',
+        challenge: 'Challenge',
+        challengeSub: '60-second timed action',
+        dilemma: 'Dilemma',
+        dilemmaSub: 'Would you rather…?',
+        timerStart: 'Start',
+        timerPause: 'Pause',
+        timerDone: 'Done',
+        resetTimer: 'Reset Timer',
+        dilemmaNote: 'Explain your choice to the group!',
+        challengeCompleted: 'CHALLENGE COMPLETED',
+        pickingHeat: 'Picking heat level…',
+        tapToSkip: 'Tap to skip',
+        howtoTitle: 'How to Play?',
+        howtoS1P1: 'Connexxxion is a game to be played in person and help people get to know each other and creating deeper connections.',
+        howtoS1P2: 'Start by picking your characters and adding your names.',
+        howtoS2P1: 'Time to choose one or more options for your questions. Go with all of them for a more fun and surprising experience, or pick between:',
+        howtoS2T0: '<strong class="text-sky-300">Break the ice</strong> — the option to start getting to know each other',
+        howtoS2T1: '<strong class="text-purple-300">Go deeper</strong> — open up about your experiences and values',
+        howtoS2T2: '<strong class="text-orange-300">Heat on</strong> — talk about dating, sex, relationships, no limits',
+        howtoS3P1: 'The fun starts! The game will tell you who will ask and who will answer, and the question category.',
+        howtoS3P2: 'If the questioner is happy with the answer, the answerer’s ring gets a mark. If the question was <strong class="text-white">NOT</strong> successfully answered, the questioner can select <strong class="text-amber-300">Deflected</strong> and no mark is given. Or you can <strong class="text-rose-300">skip</strong> and go to the next question.',
+        howtoS3P3: 'Once you successfully complete <strong class="text-[#00D2FF]">4 questions</strong>, your ring is completed and it’s time to do a challenge or answered a hard dilemma question.',
+        howtoS4P1: 'That’s it. Have fun and enjoy your new connections!',
+        howtoNext: 'Next',
+        howtoGotIt: 'Got it',
+        howtoReset: 'Reset Game Session',
+        turnupTitle: 'Turn up the heat?',
+        turnupDesc: (lvl, next) => `You've answered 10 questions in <strong>${lvl}</strong>. Ready to move up to <strong>${next}</strong>?`,
+        turnupYes: 'Yes, turn it up!',
+        turnupStay: 'Stay here',
+        turnupDontAsk: "Don't ask again",
+        resetHomeTitle: 'Return to Home?',
+        resetHomeDesc: 'Your current session is saved until you close this tab.',
+        resetHomeBtn: 'Go Home',
+        resetHardTitle: 'Reset Game?',
+        resetHardDesc: 'This clears your current players, rings, and progress.',
+        resetHardBtn: 'Reset Everything',
+        cancel: 'Cancel',
+        tiers: [
+          { id: 0, label: 'Break the Ice', subtitle: 'Get to know each other', icon: '🧊', color: '#38BDF8', glow: 'rgba(56, 189, 248, 0.28)' },
+          { id: 1, label: 'Go Deeper',     subtitle: 'Time to open up',        icon: '🔓', color: '#A855F7', glow: 'rgba(168, 85, 247, 0.28)' },
+          { id: 2, label: 'Heat On',       subtitle: 'No boundaries',          icon: '🔥', color: '#EA580C', glow: 'rgba(234, 88, 12, 0.30)' }
+        ]
+      },
+      pt: {
+        homeNav: 'Início',
+        howtoBtn: 'Como jogar?',
+        heroTagline: 'O jogo para criar conexões reais',
+        playNow: 'COMEÇAR JOGO',
+        resumeSession: 'Continue o jogo',
+        playersSub: '2 a 10 jogadores',
+        playersTitle: 'Escolha um personagem para cada jogador',
+        namePlaceholder: 'Nome / iniciais',
+        selectedPlayers: 'Jogadores selecionados',
+        nextBtn: 'PRÓXIMO',
+        heatSub: 'Categorias',
+        heatTitle: 'Escolha o clima',
+        heatDesc: 'Escolha 1, 2 ou as 3 opções:',
+        selectAll: 'Selecionar todas',
+        deselectAll: 'Desmarcar todas',
+        startGame: 'COMEÇAR JOGO',
+        getQuestion: 'RECEBER PERGUNTA',
+        asks: 'Pergunta',
+        answers: 'Responde',
+        answered: 'RESPONDIDA',
+        deflected: 'DESCONVERSOU',
+        skip: 'PULAR ESSA',
+        reset: 'Reiniciar',
+        ringFull: 'Anel completo — escolha seu destino',
+        challenge: 'Desafio',
+        challengeSub: '60 segundos para completar',
+        dilemma: 'Dilema',
+        dilemmaSub: 'O que você prefere…?',
+        timerStart: 'Iniciar',
+        timerPause: 'Pausar',
+        timerDone: 'Completo',
+        resetTimer: 'Zerar Cronômetro',
+        dilemmaNote: 'Explique sua resposta',
+        challengeCompleted: 'DESAFIO CONCLUÍDO',
+        pickingHeat: 'Sorteando o nível…',
+        tapToSkip: 'Pular',
+        howtoTitle: 'COMO JOGAR?',
+        howtoS1P1: 'Connexxxion é um jogo presencial para ajudar as pessoas a se conhecerem melhor e criarem conexões mais profundas.',
+        howtoS1P2: 'Comece escolhendo seus personagens e adicionando seus nomes.',
+        howtoS2P1: 'Hora de escolher uma ou mais opções para suas perguntas. Vá com todas para uma experiência mais divertida e surpreendente, ou escolha entre:',
+        howtoS2T0: '<strong class="text-sky-300">Quebrar o Gelo</strong> — a opção para começar a se conhecer',
+        howtoS2T1: '<strong class="text-purple-300">Vai Fundo</strong> — para se abrir sem barreiras',
+        howtoS2T2: '<strong class="text-orange-300">Taca Fogo</strong> — fale sobre encontros, sexo e relacionamentos, sem limites',
+        howtoS3P1: 'A diversão começa! O jogo vai mostrar quem pergunta, quem responde e a categoria da pergunta.',
+        howtoS3P2: 'Se quem perguntou estiver satisfeito com a resposta, o anel de quem respondeu ganha um ponto. Se a pergunta <strong class="text-white">NÃO</strong> foi respondida, quem perguntou pode selecionar <strong class="text-amber-300">Esquivou</strong> e o anel não muda. Você também pode <strong class="text-rose-300">pular</strong> e ir para a próxima pergunta.',
+        howtoS3P3: 'Ao completar <strong class="text-[#00D2FF]">4 perguntas</strong>, seu anel fica cheio e é hora de cumprir um desafio ou responder a um dilema.',
+        howtoS4P1: 'Hora de curtir e aproveitar as conexões novas!',
+        howtoNext: 'Próximo',
+        howtoGotIt: 'Entendi',
+        howtoReset: 'Reiniciar jogo',
+        turnupTitle: 'Esquentar o clima?',
+        turnupDesc: () => 'Você respondeu a 10 perguntas. Quer esquentar o clima?',
+        turnupYes: 'Sim, bora esquentar!',
+        turnupStay: 'Continuar nesse',
+        turnupDontAsk: 'Não perguntar novamente',
+        resetHomeTitle: 'Voltar ao Início?',
+        resetHomeDesc: 'Sua sessão atual fica salva até você fechar esta aba.',
+        resetHomeBtn: 'Início',
+        resetHardTitle: 'Reiniciar o Jogo?',
+        resetHardDesc: 'Isso apaga os jogadores atuais, anéis e progresso.',
+        resetHardBtn: 'Reiniciar',
+        cancel: 'Cancelar',
+        tiers: [
+          { id: 0, label: 'Quebrar o Gelo', subtitle: 'Para se conhecerem melhor', icon: '🧊', color: '#38BDF8', glow: 'rgba(56, 189, 248, 0.28)' },
+          { id: 1, label: 'Vai Fundo',      subtitle: 'Hora de se abrir de verdade', icon: '🔓', color: '#A855F7', glow: 'rgba(168, 85, 247, 0.28)' },
+          { id: 2, label: 'Taca Fogo',      subtitle: 'Sem limites para se abrir', icon: '🔥', color: '#EA580C', glow: 'rgba(234, 88, 12, 0.30)' }
+        ]
+      }
+    };
+
+    function t() {
+      return I18N[state.lang === 'pt' ? 'pt' : 'en'];
+    }
+
+    function getActiveQuestions() {
+      return state.lang === 'pt' ? PT_QUESTIONS : QUESTIONS;
+    }
+
+    function getActiveChallenges() {
+      return state.lang === 'pt' ? PT_CHALLENGES : CHALLENGES;
+    }
+
+    function getActiveDilemmas() {
+      return state.lang === 'pt' ? PT_DILEMMAS : DILEMMAS;
+    }
+
+    function getActiveTiers() {
+      return t().tiers;
+    }
+
     // =========================================================================
     // STATE & SESSION PERSISTENCE
     // =========================================================================
@@ -1702,6 +1905,7 @@
 
     const DEFAULT_STATE = {
       screen: 'home',
+      lang: 'en',
       heatLevel: 0,
       selectedHeatLevels: [0, 1, 2],
       randomMode: true,
@@ -1764,7 +1968,169 @@
       }
     }
 
+    function setLanguage(lang) {
+      state.lang = lang === 'pt' ? 'pt' : 'en';
+      saveState();
+      applyLanguage();
+      if (state.screen === 'players') renderTokenGrid();
+      if (state.screen === 'heat') renderHeatBar('setup-heat-bar-container', false);
+      if (state.screen === 'game') {
+        renderHeatBar('game-heat-bar-container', true);
+        renderGameScreen();
+      }
+      if (state.screen === 'challenge-choice') renderChallengeChoiceScreen();
+      if (state.screen === 'challenge') renderChallengeScreen();
+    }
+
+    function applyLanguage() {
+      const tr = t();
+      document.documentElement.lang = state.lang === 'pt' ? 'pt-BR' : 'en';
+
+      // Active flag buttons
+      const enBtn = document.getElementById('lang-btn-en');
+      const ptBtn = document.getElementById('lang-btn-pt');
+      if (enBtn) enBtn.classList.toggle('active', state.lang !== 'pt');
+      if (ptBtn) ptBtn.classList.toggle('active', state.lang === 'pt');
+
+      // Top bar
+      const homeNav = document.getElementById('btn-home-nav');
+      if (homeNav) homeNav.innerHTML = `<span>←</span> ${tr.homeNav}`;
+      const howtoBtn = document.querySelector('header button[aria-label="How to play?"] span:last-child');
+      if (howtoBtn) howtoBtn.textContent = tr.howtoBtn;
+
+      // Home screen
+      const tagline = document.querySelector('#screen-home p');
+      if (tagline) tagline.textContent = tr.heroTagline;
+      const playNow = document.getElementById('btn-play-now');
+      if (playNow) playNow.textContent = tr.playNow;
+      const resumeBtn = document.getElementById('btn-resume-session');
+      if (resumeBtn) resumeBtn.textContent = tr.resumeSession;
+
+      // Screen 2: Players
+      const playersSub = document.querySelector('#screen-players p.uppercase');
+      if (playersSub) playersSub.textContent = tr.playersSub;
+      const playersTitle = document.querySelector('#screen-players h2');
+      if (playersTitle) playersTitle.textContent = tr.playersTitle;
+      const selLabel = document.querySelector('#screen-players .border-t span:first-child');
+      if (selLabel) selLabel.textContent = tr.selectedPlayers;
+      const nextBtn = document.getElementById('btn-players-next');
+      if (nextBtn) nextBtn.textContent = tr.nextBtn;
+
+      // Screen 3: Heat
+      const heatSub = document.querySelector('#screen-heat p.uppercase');
+      if (heatSub) heatSub.textContent = tr.heatSub;
+      const heatTitle = document.querySelector('#screen-heat h2');
+      if (heatTitle) heatTitle.textContent = tr.heatTitle;
+      const heatDesc = document.querySelector('#screen-heat .text-center p.text-xs');
+      if (heatDesc) heatDesc.textContent = tr.heatDesc;
+      const selAll = document.querySelector('button[onclick="selectAllHeats()"]');
+      if (selAll) selAll.textContent = tr.selectAll;
+      const deselAll = document.querySelector('button[onclick="deselectAllHeats()"]');
+      if (deselAll) deselAll.textContent = tr.deselectAll;
+      const startBtn = document.querySelector('button[onclick="startGame()"]');
+      if (startBtn) startBtn.textContent = tr.startGame;
+
+      // Screen 4: Main Game Card
+      const getQ = document.querySelector('#screen-game .rounded-full.text-\\[11px\\]');
+      if (getQ) getQ.textContent = tr.getQuestion;
+      const asksLbl = document.querySelector('#screen-game .w-\\[92px\\] span');
+      if (asksLbl) asksLbl.textContent = tr.asks;
+      const ansLbl = document.querySelector('#screen-game .w-\\[108px\\] span');
+      if (ansLbl) ansLbl.textContent = tr.answers;
+      const btnAns = document.querySelector('button[onclick="handleAnswered()"] span');
+      if (btnAns) btnAns.textContent = tr.answered;
+      const btnDef = document.querySelector('button[onclick="handleDeflected()"] span');
+      if (btnDef) btnDef.textContent = tr.deflected;
+      const btnSkip = document.querySelector('button[onclick="handleSkip()"] span');
+      if (btnSkip) btnSkip.textContent = tr.skip;
+      const btnReset = document.querySelector('#screen-game button[onclick="confirmResetModal(true)"]');
+      if (btnReset) btnReset.textContent = tr.reset;
+
+      // Screen 5A: Challenge / Dilemma choice
+      const ringFull = document.querySelector('#screen-challenge-choice p.uppercase');
+      if (ringFull) ringFull.textContent = tr.ringFull;
+      const chChoiceBtn = document.querySelector('button[onclick="chooseChallengeType(\'challenge\')"]');
+      if (chChoiceBtn) {
+        chChoiceBtn.querySelectorAll('span')[1].textContent = tr.challenge;
+        chChoiceBtn.querySelectorAll('span')[2].textContent = tr.challengeSub;
+      }
+      const diChoiceBtn = document.querySelector('button[onclick="chooseChallengeType(\'dilemma\')"]');
+      if (diChoiceBtn) {
+        diChoiceBtn.querySelectorAll('span')[1].textContent = tr.dilemma;
+        diChoiceBtn.querySelectorAll('span')[2].textContent = tr.dilemmaSub;
+      }
+
+      // Screen 5: Challenge card
+      const chTab = document.querySelector('#btn-mode-challenge div:last-child');
+      if (chTab) chTab.textContent = tr.challenge;
+      const diTab = document.querySelector('#btn-mode-dilemma div:last-child');
+      if (diTab) diTab.textContent = tr.dilemma;
+      const resetTimerBtn = document.querySelector('button[onclick="resetTimer()"]');
+      if (resetTimerBtn) resetTimerBtn.textContent = tr.resetTimer;
+      const dilemmaNote = document.getElementById('dilemma-spacer');
+      if (dilemmaNote) dilemmaNote.textContent = tr.dilemmaNote;
+      const chDone = document.querySelector('button[onclick="completeChallenge()"]');
+      if (chDone) chDone.textContent = tr.challengeCompleted;
+
+      // Reveal Overlay
+      const pickHeat = document.querySelector('#reveal-phase-heat p');
+      if (pickHeat) pickHeat.textContent = tr.pickingHeat;
+      const revAsks = document.querySelector('#reveal-phase-turn .w-\[98px\] span');
+      if (revAsks) revAsks.textContent = tr.asks;
+      const revAns = document.querySelector('#reveal-phase-turn .w-\[112px\] span');
+      if (revAns) revAns.textContent = tr.answers;
+      const skipRev = document.querySelector('button[onclick="skipRevealAnimation()"]');
+      if (skipRev) skipRev.textContent = tr.tapToSkip;
+
+      // How to Play modal slides
+      const track = document.getElementById('howto-slides-track');
+      if (track) {
+        const slides = track.children;
+        if (slides[0]) {
+          slides[0].querySelector('h3').textContent = tr.howtoTitle;
+          const ps = slides[0].querySelectorAll('p');
+          ps[0].textContent = tr.howtoS1P1;
+          ps[1].textContent = tr.howtoS1P2;
+        }
+        if (slides[1]) {
+          slides[1].querySelector('p').textContent = tr.howtoS2P1;
+          const boxes = slides[1].querySelectorAll('.board-inner');
+          boxes[0].innerHTML = tr.howtoS2T0;
+          boxes[1].innerHTML = tr.howtoS2T1;
+          boxes[2].innerHTML = tr.howtoS2T2;
+        }
+        if (slides[2]) {
+          const ps = slides[2].querySelectorAll('p');
+          ps[0].textContent = tr.howtoS3P1;
+          ps[1].innerHTML = tr.howtoS3P2;
+          ps[2].innerHTML = tr.howtoS3P3;
+        }
+        if (slides[3]) {
+          slides[3].querySelector('p').textContent = tr.howtoS4P1;
+        }
+      }
+      const howtoReset = document.querySelector('#modal-howto button[onclick*="confirmResetModal"]');
+      if (howtoReset) howtoReset.textContent = tr.howtoReset;
+      updateHowToCarousel();
+
+      // Turn up heat modal
+      const tuTitle = document.querySelector('#modal-turnup h3');
+      if (tuTitle) tuTitle.textContent = tr.turnupTitle;
+      const tuYes = document.querySelector('button[onclick="acceptTurnUpHeat()"]');
+      if (tuYes) tuYes.textContent = tr.turnupYes;
+      const tuStay = document.querySelector('button[onclick="stayCurrentHeat()"]');
+      if (tuStay) tuStay.textContent = tr.turnupStay;
+      const tuDont = document.querySelector('button[onclick="dontAskHeatAgain()"]');
+      if (tuDont) tuDont.textContent = tr.turnupDontAsk;
+
+      // Reset modal cancel
+      const cancelBtn = document.querySelector('#modal-reset button[onclick*="closeModal"]');
+      if (cancelBtn) cancelBtn.textContent = tr.cancel;
+    }
+
+
     function init() {
+      applyLanguage();
       ensureShuffledTokenOrder();
       renderTokenGrid();
       updateResumeHint();
@@ -1859,7 +2225,7 @@
               <input
                 type="text"
                 maxlength="12"
-                placeholder="Name / initials"
+                placeholder="${t().namePlaceholder}"
                 value="${savedName.replace(/"/g, '&quot;')}"
                 oninput="updatePlayerName('${tok.id}', this.value)"
                 onclick="event.stopPropagation()"
@@ -1919,7 +2285,7 @@
       const selected = state.selectedHeatLevels;
 
       if (!compact) {
-        container.innerHTML = HEAT_TIERS.map(tier => {
+        container.innerHTML = getActiveTiers().map(tier => {
           const isSelected = selected.includes(tier.id);
           return `
             <button
@@ -1948,7 +2314,7 @@
       // Compact in-game pool toggle bar
       container.innerHTML = `
         <div class="grid grid-cols-3 gap-1.5">
-          ${HEAT_TIERS.map(tier => {
+          ${getActiveTiers().map(tier => {
             const inPool = selected.includes(tier.id);
             const isCurrent = state.heatLevel === tier.id;
             return `
@@ -2078,7 +2444,7 @@
       let level = allowed[0];
 
       if (allowed.length > 1) {
-        const levelsWithUnused = allowed.filter(lvl => (state.usedQuestions[lvl] || []).length < QUESTIONS[lvl].length);
+        const levelsWithUnused = allowed.filter(lvl => (state.usedQuestions[lvl] || []).length < getActiveQuestions()[lvl].length);
         if (levelsWithUnused.length === 0) {
           allowed.forEach(lvl => { state.usedQuestions[lvl] = []; });
           level = allowed[Math.floor(Math.random() * allowed.length)];
@@ -2088,7 +2454,7 @@
       }
 
       state.heatLevel = level;
-      const pool = QUESTIONS[level];
+      const pool = getActiveQuestions()[level];
       let used = state.usedQuestions[level] || [];
 
       if (used.length >= pool.length) {
@@ -2131,7 +2497,7 @@
 
       const selected = state.selectedHeatLevels || [0, 1, 2];
       const winningLevel = state.heatLevel;
-      const winningTier = HEAT_TIERS[winningLevel];
+      const winningTier = getActiveTiers()[winningLevel];
 
       // Populate turn phase data
       const player = state.players[state.currentPlayerIndex];
@@ -2170,7 +2536,7 @@
         winnerEl.textContent = '';
 
         slotsEl.innerHTML = selected.map(lvl => {
-          const t = HEAT_TIERS[lvl];
+          const t = getActiveTiers()[lvl];
           return `
             <div id="roulette-slot-${lvl}" class="rounded-2xl p-3 border-2 border-white/10 bg-[#0F0C15] opacity-45 flex flex-col items-center gap-1 transition-all duration-150"
                  style="--tier-color:${t.color}; --tier-glow:${t.glow};">
@@ -2239,7 +2605,7 @@
       document.getElementById('active-player-ring-wrapper').innerHTML = buildTokenWithRingSVG(player, 96);
       document.getElementById('active-player-name').textContent = getPlayerDisplayLabel(player, state.currentPlayerIndex);
       document.getElementById('active-player-progress').textContent = `${player.segments} / 4`;
-      document.getElementById('card-heat-dots').innerHTML = HEAT_TIERS.map(t => `
+      document.getElementById('card-heat-dots').innerHTML = getActiveTiers().map(t => `
         <span class="w-2.5 h-2.5 rounded-full transition ${t.id <= state.heatLevel ? 'opacity-100 scale-110' : 'opacity-25 bg-slate-500'}"
               style="${t.id <= state.heatLevel ? `background:${t.color};` : ''}"></span>
       `).join('');
@@ -2313,9 +2679,9 @@
       if (state.answeredCounts[lvl] >= 10 && !state.promptedTiers[lvl]) {
         state.promptedTiers[lvl] = true;
         saveState();
-        const nextTier = HEAT_TIERS[lvl + 1];
+        const nextTier = getActiveTiers()[lvl + 1];
         document.getElementById('turnup-desc').innerHTML =
-          `You've answered 10 questions in <strong>${HEAT_TIERS[lvl].label}</strong>. Ready to move up to <strong>${nextTier.icon} ${nextTier.label}</strong>?`;
+          t().turnupDesc(getActiveTiers()[lvl].label, `${nextTier.icon} ${nextTier.label}`);
         openModal('modal-turnup');
         return true;
       }
@@ -2376,8 +2742,8 @@
 
     function prepareChallengeRound() {
       state.challengeMode = 'challenge';
-      state.currentChallenge = drawRandomNoRepeat(CHALLENGES, 'usedChallenges');
-      state.currentDilemma = drawRandomNoRepeat(DILEMMAS, 'usedDilemmas');
+      state.currentChallenge = drawRandomNoRepeat(getActiveChallenges(), 'usedChallenges');
+      state.currentDilemma = drawRandomNoRepeat(getActiveDilemmas(), 'usedDilemmas');
       resetTimer();
       saveState();
     }
@@ -2431,7 +2797,7 @@
       const offset = RING_CIRCUMFERENCE * (1 - timerSeconds / 60);
       const circle = document.getElementById('timer-progress-circle');
       if (circle) circle.style.strokeDashoffset = offset;
-      document.getElementById('timer-action-label').textContent = timerInterval ? 'Pause' : (timerSeconds === 0 ? 'Done' : 'Start');
+      document.getElementById('timer-action-label').textContent = timerInterval ? t().timerPause : (timerSeconds === 0 ? t().timerDone : t().timerStart);
     }
 
     function toggleTimer() {
@@ -2510,8 +2876,8 @@
       const nextBtn = document.getElementById('btn-howto-next');
       if (nextBtn) {
         nextBtn.innerHTML = howtoIndex === HOWTO_TOTAL - 1
-          ? '<span>Got it</span>'
-          : '<span>Next</span><span>→</span>';
+          ? `<span>${t().howtoGotIt}</span>`
+          : `<span>${t().howtoNext}</span><span>→</span>`;
       }
     }
 
@@ -2549,11 +2915,10 @@
 
     function confirmResetModal(isHardReset) {
       resetActionIsHard = isHardReset;
-      document.getElementById('reset-modal-title').textContent = isHardReset ? 'Reset Game?' : 'Return to Home?';
-      document.getElementById('reset-modal-desc').textContent = isHardReset
-        ? 'This clears your current players, rings, and progress.'
-        : 'Your active game is saved until you close this tab.';
-      document.getElementById('btn-reset-confirm').textContent = isHardReset ? 'Reset Everything' : 'Go Home';
+      const tr = t();
+      document.getElementById('reset-modal-title').textContent = isHardReset ? tr.resetHardTitle : tr.resetHomeTitle;
+      document.getElementById('reset-modal-desc').textContent = isHardReset ? tr.resetHardDesc : tr.resetHomeDesc;
+      document.getElementById('btn-reset-confirm').textContent = isHardReset ? tr.resetHardBtn : tr.resetHomeBtn;
       openModal('modal-reset');
     }
 
