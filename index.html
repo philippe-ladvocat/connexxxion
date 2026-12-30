@@ -1847,12 +1847,12 @@
         howtoTitle: 'COMO JOGAR?',
         howtoS1P1: 'Connexxxion é um jogo presencial para ajudar as pessoas a se conhecerem melhor e criarem conexões mais profundas.',
         howtoS1P2: 'Comece escolhendo seus personagens e adicionando seus nomes.',
-        howtoS2P1: 'Hora de escolher uma ou mais opções para suas perguntas. Vá com todas para uma experiência mais divertida e surpreendente, ou escolha entre:',
+        howtoS2P1: 'Escolha uma ou mais opções para as perguntas. Selecione todas para uma experiência mais divertida e surpreendente, ou escolha entre:',
         howtoS2T0: '<strong class="text-sky-300">Quebrar o Gelo</strong> — a opção para começar a se conhecer',
         howtoS2T1: '<strong class="text-purple-300">Vai Fundo</strong> — para se abrir sem barreiras',
         howtoS2T2: '<strong class="text-orange-300">Taca Fogo</strong> — fale sobre encontros, sexo e relacionamentos, sem limites',
         howtoS3P1: 'A diversão começa! O jogo vai mostrar quem pergunta, quem responde e a categoria da pergunta.',
-        howtoS3P2: 'Se quem perguntou estiver satisfeito com a resposta, o anel de quem respondeu ganha um ponto. Se a pergunta <strong class="text-white">NÃO</strong> foi respondida, quem perguntou pode selecionar <strong class="text-amber-300">Esquivou</strong> e o anel não muda. Você também pode <strong class="text-rose-300">pular</strong> e ir para a próxima pergunta.',
+        howtoS3P2: 'Se quem perguntou estiver satisfeito com a resposta, o anel de quem respondeu ganha um ponto. Se a pergunta <strong class="text-white">NÃO</strong> foi respondida, quem perguntou pode selecionar <strong class="text-amber-300">Desconversou</strong> e o anel não muda. Você também pode clicar em <strong class="text-rose-300">Pular essa</strong> e ir para a próxima pergunta.',
         howtoS3P3: 'Ao completar <strong class="text-[#00D2FF]">4 perguntas</strong>, seu anel fica cheio e é hora de cumprir um desafio ou responder a um dilema.',
         howtoS4P1: 'Hora de curtir e aproveitar as conexões novas!',
         howtoNext: 'Próximo',
@@ -2075,9 +2075,9 @@
       // Reveal Overlay
       const pickHeat = document.querySelector('#reveal-phase-heat p');
       if (pickHeat) pickHeat.textContent = tr.pickingHeat;
-      const revAsks = document.querySelector('#reveal-phase-turn .w-\[98px\] span');
+      const revAsks = document.querySelector('#reveal-phase-turn .w-\\[98px\\] span');
       if (revAsks) revAsks.textContent = tr.asks;
-      const revAns = document.querySelector('#reveal-phase-turn .w-\[112px\] span');
+      const revAns = document.querySelector('#reveal-phase-turn .w-\\[112px\\] span');
       if (revAns) revAns.textContent = tr.answers;
       const skipRev = document.querySelector('button[onclick="skipRevealAnimation()"]');
       if (skipRev) skipRev.textContent = tr.tapToSkip;
