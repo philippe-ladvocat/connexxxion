@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir -p ../app/www ../app/assets
           cp -r index.html manifest.json sw.js assets ../app/www/
-          convert assets/icons/icon-512.png -resize 1024x1024 ../app/assets/logo.png
+          cp assets/icons/icon-512.png ../app/assets/logo.png
           cd ../app
           npm init -y
           npm install @capacitor/core@7 @capacitor/android@7
