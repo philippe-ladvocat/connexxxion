@@ -31,6 +31,7 @@ jobs:
           npm install @capacitor/core@7 @capacitor/android@7
           npm install -D @capacitor/cli@7 @capacitor/assets
           npx cap init CONNEXXXION io.github.philippeladvocat.connexxxion --web-dir www
+          node -e 'const f="capacitor.config.json",c=require("./"+f);c.server={url:"https://connexxxion.philippe-tx-la.workers.dev"};require("fs").writeFileSync(f,JSON.stringify(c))'
           npx cap add android
           npx capacitor-assets generate --android --iconBackgroundColor '#0B0B10' --splashBackgroundColor '#0B0B10'
           sed -i 's/<activity/<activity android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
