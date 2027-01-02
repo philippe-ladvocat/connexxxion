@@ -429,6 +429,80 @@
     <!-- ========================================== -->
     <section id="screen-home" class="screen active flex-1 flex-col items-center justify-center text-center py-4">
       <div class="logo-stage w-full mb-8">
+        <!-- Small Interlocking Neon Knot Emblem directly above the Padlock -->
+        <div class="relative w-[56px] h-[56px] -mb-1 flex items-center justify-center shrink-0">
+          <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-sky-500/20 via-purple-500/20 to-orange-500/20 blur-md pointer-events-none"></div>
+          <svg class="relative w-full h-full overflow-visible drop-shadow-[0_0_10px_rgba(168,85,247,0.45)]" viewBox="0 0 220 220" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="knot-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="50%" stop-color="#00D2FF"/>
+                <stop offset="100%" stop-color="#2563EB"/>
+              </linearGradient>
+              <linearGradient id="knot-purple-a" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9333EA"/>
+                <stop offset="50%" stop-color="#C084FC"/>
+                <stop offset="100%" stop-color="#A855F7"/>
+              </linearGradient>
+              <linearGradient id="knot-purple-b" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E879F9"/>
+                <stop offset="50%" stop-color="#A855F7"/>
+                <stop offset="100%" stop-color="#7E22CE"/>
+              </linearGradient>
+              <linearGradient id="knot-orange" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FBBF24"/>
+                <stop offset="45%" stop-color="#F97316"/>
+                <stop offset="100%" stop-color="#EA580C"/>
+              </linearGradient>
+              <filter id="neon-glow-sm" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Interlocking symmetric neon loops -->
+            <g transform="rotate(0 110 110)">
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="url(#knot-cyan)" stroke-width="18" stroke-linecap="round" opacity="0.28"/>
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="url(#knot-cyan)" stroke-width="11" stroke-linecap="round" filter="url(#neon-glow-sm)"/>
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+            </g>
+            <g transform="rotate(90 110 110)">
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="url(#knot-purple-a)" stroke-width="18" stroke-linecap="round" opacity="0.28"/>
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="url(#knot-purple-a)" stroke-width="11" stroke-linecap="round" filter="url(#neon-glow-sm)"/>
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="#F3E8FF" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+            </g>
+            <g transform="rotate(180 110 110)">
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="url(#knot-orange)" stroke-width="18" stroke-linecap="round" opacity="0.3"/>
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="url(#knot-orange)" stroke-width="11" stroke-linecap="round" filter="url(#neon-glow-sm)"/>
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="#FFEDD5" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+            </g>
+            <g transform="rotate(270 110 110)">
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="url(#knot-purple-b)" stroke-width="18" stroke-linecap="round" opacity="0.28"/>
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="url(#knot-purple-b)" stroke-width="11" stroke-linecap="round" filter="url(#neon-glow-sm)"/>
+              <path d="M98 76 L72 50 A27 27 0 1 0 34 88 L98 152" stroke="#F5D0FE" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+            </g>
+
+            <!-- 4 Mini Icons inside each curve -->
+            <g transform="translate(55, 62)" filter="url(#neon-glow-sm)">
+              <path d="M10 6 C7.5 3.5 3.5 4 3.5 7.5 C3.5 10.2 6.6 12.2 10 14.5 C13.4 12.2 16.5 10.2 16.5 7.5 C16.5 4 12.5 3.5 10 6 Z" stroke="#38BDF8" stroke-width="2.2" stroke-linejoin="round" fill="rgba(56,189,248,0.2)"/>
+            </g>
+            <g transform="translate(143, 59)" stroke="#D8B4FE" stroke-width="1.8" stroke-linejoin="round" fill="rgba(192,132,252,0.16)" filter="url(#neon-glow-sm)">
+              <polygon points="10,2 17,6 17,15 10,19 3,15 3,6"/>
+              <path d="M10,2 L10,10 L17,6 M10,10 L3,6 M10,10 L10,19" fill="none"/>
+            </g>
+            <g transform="translate(58, 146)" stroke="#E879F9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="rgba(232,121,249,0.16)" filter="url(#neon-glow-sm)">
+              <rect x="3" y="8" width="12" height="9" rx="2.2"/>
+              <path d="M6 8V5.5a3 3 0 0 1 6 0V8" fill="none"/>
+            </g>
+            <g transform="translate(145, 144)" filter="url(#neon-glow-sm)">
+              <path d="M9 2 C9 2 4 6.5 4 11 C4 14 6.2 16.5 9 17.5 C11.8 16.5 14 14 14 11 C14 8.5 12.5 7 11.2 6 C11 7.8 9.8 8.8 9 9 C10 6.8 9.8 4 9 2 Z" stroke="#FB923C" stroke-width="1.9" fill="rgba(249,115,22,0.24)" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+
         <!-- Connection Network SVG behind badges -->
         <svg class="w-full max-w-[320px] h-28 mb-1 overflow-visible" viewBox="0 0 320 112" fill="none">
           <!-- Dotted/Glowing connection paths with arrows -->
