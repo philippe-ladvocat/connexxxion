@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>CONNEXXXION</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,6 +34,17 @@
       color: #F8FAFC;
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
+    }
+
+
+    /* Mobile Safe-Area Margins (Notch, Dynamic Island, Status Bar, Home Indicator) */
+    #app {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-top: max(2.25rem, calc(env(safe-area-inset-top, 0px) + 0.75rem));
+      padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 0.75rem));
+      padding-left: max(1rem, env(safe-area-inset-left, 0px));
+      padding-right: max(1rem, env(safe-area-inset-right, 0px));
     }
 
     /* Tactile Board-Game Surfaces */
@@ -399,7 +410,7 @@
 <body class="min-h-screen flex flex-col items-center justify-between antialiased select-none">
 
   <!-- Main Mobile-First Container -->
-  <div id="app" class="w-full max-w-[480px] min-h-screen flex flex-col px-4 py-4 relative">
+  <div id="app" class="w-full max-w-[480px] flex flex-col relative">
 
     <!-- Top Utility Bar -->
     <header class="w-full flex items-center justify-between mb-3 min-h-[38px]">
